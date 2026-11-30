@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NZRetail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d4298688-51dd-40be-b3ef-9253c6c53278"
+  }
+}

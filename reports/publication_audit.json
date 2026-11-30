@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "files_scanned": 185,
+  "credential_pattern_scan": "PASS",
+  "json_readback": "PASS",
+  "unchanged_data_and_study_files": [
+    "data/processed/dim_channel.csv",
+    "data/processed/dim_customer.csv",
+    "data/processed/dim_date.csv",
+    "data/processed/dim_product.csv",
+    "data/processed/dim_region.csv",
+    "data/processed/dim_store.csv",
+    "data/processed/fact_sales.csv",
+    "data/processed/quarantine.csv",
+    "data/processed/rfm_customer.csv",
+    "data/processed/security_user_region.csv",
+    "data/processed/store_calendar.csv",
+    "outputs/project1/Project_1_Interview_Bank.xlsx",
+    "outputs/project1/Project_1_Interview_Guide.pdf"
+  ],
+  "tracked_files_before_audit_record": 177,
+  "schema_documents_checked_against_pinned_schemas": 29,
+  "saved_schema_versions_without_public_schema": {
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json": 1,
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json": 2,
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json": 17
+  },
+  "native_power_bi": "User acceptance recorded separately; no assistant desktop control",
+  "publication_copy": "Local paths normalised; original user report definitions preserved"
+}

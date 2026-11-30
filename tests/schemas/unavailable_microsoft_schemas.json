@@ -1,0 +1,14 @@
+{
+  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json": {
+    "http_status": 404,
+    "reason": "The declared Microsoft schema URL is not publicly available."
+  },
+  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json": {
+    "http_status": 404,
+    "reason": "The declared Microsoft schema URL is not publicly available."
+  },
+  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json": {
+    "http_status": 404,
+    "reason": "The declared Microsoft schema URL is not publicly available."
+  }
+}

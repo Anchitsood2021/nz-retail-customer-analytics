@@ -1,0 +1,142 @@
+{
+  "clean_state": {
+    "checkout": "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\checkout",
+    "commands": [
+      {
+        "command": [
+          "C:/NZPortfolio\\.venv\\Scripts\\python.exe",
+          "-m",
+          "venv",
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv"
+        ],
+        "exit_code": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv\\Scripts\\python.exe",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\wheels",
+          "-r",
+          "requirements.txt"
+        ],
+        "exit_code": 0,
+        "output": "Looking in links: c:\\Users\\Anchit\\OneDrive\\Documents\\ChatGPT\\Data Analyst and Data Science Projects\\nz-retail-customer-analytics\\tmp\\wheels\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\attrs-26.1.0-py3-none-any.whl (from -r requirements.txt (line 1))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\certifi-2026.11.20-py3-none-any.whl (from -r requirements.txt (line 2))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 3))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\colorama-0.4.6-py2.py3-none-any.whl (from -r requirements.txt (line 4))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\contourpy-1.4.0-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 5))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\cycler-0.12.1-py3-none-any.whl (from -r requirements.txt (line 6))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\duckdb-1.3.2-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 7))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\fonttools-4.69.1-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 8))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\greenlet-3.5.6-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 9))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\holidays-0.75-py3-none-any.whl (from -r requirements.txt (line 10))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\idna-3.20-py3-none-any.whl (from -r requirements.txt (line 11))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\iniconfig-2.3.1-py3-none-any.whl (from -r requirements.txt (line 12))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\jsonschema-4.24.0-py3-none-any.whl (from -r requirements.txt (line 13))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\jsonschema_specifications-2025.9.1-py3-none-any.whl (from -r requirements.txt (line 14))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 15))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\matplotlib-3.10.3-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 16))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\numpy-2.2.6-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 17))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\packaging-26.4-py3-none-any.whl (from -r requirements.txt (line 18))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pandas-2.2.3-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 19))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pillow-13.0.0-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 20))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pluggy-1.7.0-py3-none-any.whl (from -r requirements.txt (line 21))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pygments-2.21.0-py3-none-any.whl (from -r requirements.txt (line 22))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pyodbc-5.2.0-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 23))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pyparsing-3.3.3-py3-none-any.whl (from -r requirements.txt (line 24))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pypdf-5.7.0-py3-none-any.whl (from -r requirements.txt (line 25))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pytest-8.4.1-py3-none-any.whl (from -r requirements.txt (line 26))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\python_dateutil-4.0.0-py3-none-any.whl (from -r requirements.txt (line 27))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pytz-2026.6-py2.py3-none-any.whl (from -r requirements.txt (line 28))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\pyyaml-6.0.2-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 29))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\referencing-0.37.0-py3-none-any.whl (from -r requirements.txt (line 30))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\reportlab-4.4.2-py3-none-any.whl (from -r requirements.txt (line 31))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\requests-2.32.4-py3-none-any.whl (from -r requirements.txt (line 32))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\rpds_py-2026.9.1-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 33))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\ruff-0.12.1-py3-none-win_amd64.whl (from -r requirements.txt (line 34))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\sqlalchemy-2.0.41-cp312-cp312-win_amd64.whl (from -r requirements.txt (line 35))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.txt (line 36))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\tzdata-2026.6-py2.py3-none-any.whl (from -r requirements.txt (line 37))\nProcessing c:\\users\\anchit\\onedrive\\documents\\chatgpt\\data analyst and data science projects\\nz-retail-customer-analytics\\tmp\\wheels\\urllib3-2.8.0-py3-none-any.whl (from -r requirements.txt (line 38))\nInstalling collected packages: pytz, urllib3, tzdata, typing_extensions, ruff, rpds-py, PyYAML, pypdf, pyparsing, pyodbc, Pygments, pluggy, pillow, packaging, numpy, kiwisolver, iniconfig, idna, greenlet, fonttools, duckdb, cycler, colorama, charset-normalizer, certifi, attrs, SQLAlchemy, requests, reportlab, referencing, python-dateutil, pytest, contourpy, pandas, matplotlib, jsonschema-specifications, holidays, jsonschema\nSuccessfully installed PyYAML-6.0.2 Pygments-2.21.0 SQLAlchemy-2.0.41 attrs-26.1.0 certifi-2026.11.20 charset-normalizer-3.5.3 colorama-0.4.6 contourpy-1.4.0 cycler-0.12.1 duckdb-1.3.2 fonttools-4.69.1 greenlet-3.5.6 holidays-0.75 idna-3.20 iniconfig-2.3.1 jsonschema-4.24.0 jsonschema-specifications-2025.9.1 kiwisolver-1.5.1 matplotlib-3.10.3 numpy-2.2.6 packaging-26.4 pandas-2.2.3 pillow-13.0.0 pluggy-1.7.0 pyodbc-5.2.0 pyparsing-3.3.3 pypdf-5.7.0 pytest-8.4.1 python-dateutil-4.0.0 pytz-2026.6 referencing-0.37.0 reportlab-4.4.2 requests-2.32.4 rpds-py-2026.9.1 ruff-0.12.1 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0"
+      },
+      {
+        "command": [
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv\\Scripts\\python.exe",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "exit_code": 0,
+        "output": "No broken requirements found."
+      },
+      {
+        "command": [
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv\\Scripts\\python.exe",
+          "run_pipeline.py"
+        ],
+        "exit_code": 0,
+        "output": "INFO Verified benchmark extracts: {'benchmark_monthly': 84, 'benchmark_quarterly': 14, 'benchmark_regions': 16}\nINFO Rows: raw=194462, duplicate=250, quarantine=40, clean=194172\nINFO Tests:\n.................................                                        [100%]\n33 passed in 2.33s\nINFO All-data KPIs: {'net_sales_cents': 2724822110, 'cost_cents': 1785857944, 'profit_cents': 938964166, 'gst_cents': 408728123, 'sales_incl_gst_cents': 3133550233, 'purchase_orders': 100000, 'active_customers': 16207, 'repeat_customers': 12468, 'repeat_purchase_rate': 0.7692972172518048, 'gross_margin': 0.3445965013840849, 'average_order_value_nzd': 272.482211, 'sold_units': 225091, 'returned_units': 9928, 'return_unit_rate': 0.04410660577277634}\nINFO Independent SQL verification: 194172 ledger rows; 20000 RFM rows; 5 KPI scopes\nINFO Completed in 18.25 seconds. Power BI interaction checks are recorded separately."
+      },
+      {
+        "command": [
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!"
+      },
+      {
+        "command": [
+          "C:/NZPortfolio/nz-retail-customer-analytics\\tmp\\clean-verification-fnawlcyb\\venv\\Scripts\\python.exe",
+          "scripts/verify_exercises.py"
+        ],
+        "exit_code": 0,
+        "output": "8 SQL/Python interview solutions executed and matched; 4 DAX exercises USER-VERIFIED pending."
+      }
+    ],
+    "fact_sha256": "4660f8ba1896a608f908ec211dd58706b1a329974bc6c4dc4489fe599a6b3692",
+    "limitations": "Windows only; no native Power BI or hosted CI executed.",
+    "method": "New checkout with raw/processed data absent, fresh Python 3.12 venv and exact locked wheels installed offline",
+    "metrics_and_rfm_match": true,
+    "status": "PASS"
+  },
+  "dependency_check": {
+    "command": [
+      "C:/NZPortfolio\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "lint": {
+    "command": [
+      "C:/NZPortfolio\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "output": "All checks passed!"
+  },
+  "notebook": {
+    "executed_code_cells": 4,
+    "output": "{'lines': 194172, 'purchase_orders': 100000, 'net_sales_nzd': np.float64(27248221.1)}"
+  },
+  "pbir_package": {
+    "definition_version": "2.0.0",
+    "native_desktop_status": "USER-VERIFIED — pending reopen after repair",
+    "pages": [
+      "Executive",
+      "Regions",
+      "Customers",
+      "RegionDetail",
+      "MarginTooltip"
+    ],
+    "visible_pages": [
+      "Executive",
+      "Regions",
+      "Customers"
+    ],
+    "visual_count": 38,
+    "visuals_by_page": {
+      "Customers": 4,
+      "Executive": 12,
+      "MarginTooltip": 2,
+      "RegionDetail": 10,
+      "Regions": 10
+    },
+    "wrapper_version": "4.0"
+  },
+  "powerbi": "USER-VERIFIED — pending native Desktop/Service checks; 85 exact acceptance checks supplied",
+  "study_files": {
+    "native_excel_ui": "NOT EXECUTED; file readback and bundled renderer used",
+    "pdf_content_cells_matched": 1035,
+    "pdf_pages": 39,
+    "pdf_sha256": "ae48bf26fb1a728ecf7956664a5e3f66667239ae24db41736ab05ffe27518b6e",
+    "questions": 66,
+    "workbook_cells_matched": 1075,
+    "workbook_sha256": "9bd4f45698cf4d5aa8cbecabeffe586d2474e77d5d391a3aaec144f9f39cb435",
+    "workbook_sheets": [
+      "How_To_Use",
+      "Questions",
+      "Live_Coding",
+      "Case_Scenarios",
+      "STAR_Stories",
+      "Sources"
+    ]
+  }
+}

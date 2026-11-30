@@ -1,0 +1,102 @@
+[
+  {
+    "actual": [
+      [
+        2724822110,
+        100000
+      ]
+    ],
+    "id": "SQL01",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        1077531450,
+        372310710,
+        39528
+      ]
+    ],
+    "id": "SQL02",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        "At risk",
+        981
+      ],
+      [
+        "Champions",
+        437
+      ],
+      [
+        "Developing",
+        8028
+      ],
+      [
+        "Inactive",
+        9727
+      ],
+      [
+        "Loyal",
+        113
+      ],
+      [
+        "Recent",
+        714
+      ]
+    ],
+    "id": "SQL03",
+    "status": "PASS"
+  },
+  {
+    "actual": [
+      [
+        0
+      ]
+    ],
+    "id": "SQL04",
+    "status": "PASS"
+  },
+  {
+    "actual": "{'Return': 8171, 'Sale': 186001}",
+    "id": "PY01",
+    "status": "PASS"
+  },
+  {
+    "actual": "12468 16207",
+    "id": "PY02",
+    "status": "PASS"
+  },
+  {
+    "actual": "369295424",
+    "id": "PY03",
+    "status": "PASS"
+  },
+  {
+    "actual": "34.45965",
+    "id": "PY04",
+    "status": "PASS"
+  },
+  {
+    "expected": "NZ$27,248,221.10",
+    "id": "DAX01",
+    "status": "USER-VERIFIED — pending native DAX execution"
+  },
+  {
+    "expected": "34.46% all data; 34.55% Auckland",
+    "id": "DAX02",
+    "status": "USER-VERIFIED — pending native DAX execution"
+  },
+  {
+    "expected": "NZ$3,599,759.05; YoY Growth=2.59%",
+    "id": "DAX03",
+    "status": "USER-VERIFIED — pending native DAX execution"
+  },
+  {
+    "expected": "All data: 12468 repeat / 16207 active = 76.93%",
+    "id": "DAX04",
+    "status": "USER-VERIFIED — pending native DAX execution"
+  }
+]

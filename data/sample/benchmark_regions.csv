@@ -1,0 +1,17 @@
+Series_reference,region_key,region_name,quarter_end,value_nzd,gst_basis
+RTTQ.SF1RACA,1,Northland,2026-09-30,741300000,exclusive
+RTTQ.SF1RBCA,2,Auckland,2026-09-30,9669000000,exclusive
+RTTQ.SF1RCCA,3,Waikato,2026-09-30,1988100000,exclusive
+RTTQ.SF1RDCA,4,Bay of Plenty,2026-09-30,1438600000,exclusive
+RTTQ.SF1RECA,5,Gisborne,2026-09-30,186200000,exclusive
+RTTQ.SF1RFCA,6,Hawke's Bay,2026-09-30,720800000,exclusive
+RTTQ.SF1RGCA,7,Taranaki,2026-09-30,464400000,exclusive
+RTTQ.SF1RHCA,8,Manawatu-Whanganui,2026-09-30,944200000,exclusive
+RTTQ.SF1RICA,9,Wellington,2026-09-30,2231300000,exclusive
+RTTQ.SF1RJCA,10,Tasman,2026-09-30,220000000,exclusive
+RTTQ.SF1RKCA,11,Nelson,2026-09-30,259900000,exclusive
+RTTQ.SF1RLCA,12,Marlborough,2026-09-30,205700000,exclusive
+RTTQ.SF1RMCA,13,West Coast,2026-09-30,135900000,exclusive
+RTTQ.SF1RNCA,14,Canterbury,2026-09-30,3352800000,exclusive
+RTTQ.SF1ROCA,15,Otago,2026-09-30,1607000000,exclusive
+RTTQ.SF1RPCA,16,Southland,2026-09-30,454800000,exclusive

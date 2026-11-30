@@ -1,0 +1,16 @@
+project: nz-retail-customer-analytics
+seed: 20261129
+start_date: '2023-04-01'
+end_date: '2026-09-30'
+calendar_end: '2027-03-31'
+orders: 100000
+customers: 20000
+products: 250
+stores: 40
+gst_percent: 15
+rfm_window_days: 365
+duplicates_to_inject: 250
+invalid_rows_to_inject: 40
+guest_probability: 0.18
+return_probability: 0.045
+sqlserver_database: NZRetailPortfolioP1

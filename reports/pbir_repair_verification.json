@@ -1,0 +1,39 @@
+{
+  "data_folder": "C:/NZPortfolio/nz-retail-customer-analytics\\data\\processed",
+  "fact_sha256": "4660f8ba1896a608f908ec211dd58706b1a329974bc6c4dc4489fe599a6b3692",
+  "native_desktop": "USER-VERIFIED — original failure reported; repaired copy pending retry",
+  "original_failure": "The report has no pages. Reports must have at least one page",
+  "pipeline_tests": {
+    "exit_code": 0,
+    "output": "......................................                                   [100%]\n38 passed in 2.37s\n"
+  },
+  "prior_evidence_note": "Native SQL Server and fresh-environment installation evidence is retained from the baseline delivery. This repair reran the full offline pipeline, all 38 tests, schema/page validation, report regeneration, notebook, study-file readback, lint and dependency checks; it did not rebuild SQL Server or reinstall dependencies.",
+  "regenerated_report_matches_restored_report": true,
+  "repair_date": "2026-11-30",
+  "report_package": {
+    "definition_version": "2.0.0",
+    "native_desktop_status": "USER-VERIFIED — pending reopen after repair",
+    "pages": [
+      "Executive",
+      "Regions",
+      "Customers",
+      "RegionDetail",
+      "MarginTooltip"
+    ],
+    "visible_pages": [
+      "Executive",
+      "Regions",
+      "Customers"
+    ],
+    "visual_count": 38,
+    "visuals_by_page": {
+      "Customers": 4,
+      "Executive": 12,
+      "MarginTooltip": 2,
+      "RegionDetail": 10,
+      "Regions": 10
+    },
+    "wrapper_version": "4.0"
+  },
+  "source": "Delivered ZIP backup; failed original preserved"
+}

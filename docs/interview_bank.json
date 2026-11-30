@@ -1,0 +1,1351 @@
+{
+  "title": "Project 1 — NZ Retail Sales & Customer Performance Analytics",
+  "baseline": "Seed 20261129; transactions 01/04/2023–30/09/2026; synthetic retailer; research 29–30/11/2026.",
+  "sheets": {
+    "How_To_Use": [
+      [
+        "Topic",
+        "Guidance"
+      ],
+      [
+        "Purpose",
+        "66 original practice questions, 12 live-coding exercises, 6 scenarios and 3 portfolio STAR outlines. These are not leaked or claimed verbatim employer questions."
+      ],
+      [
+        "Practice",
+        "Filter Questions by category/role/level. Answer aloud before reading the model answer. Open the cited file and reconcile the number. Use 2 minutes per question and 10–20 minutes per coding task."
+      ],
+      [
+        "Live coding",
+        "From the repository root run SQL exercises in DuckDB or SQL Server (prefix tables with dbo. in T-SQL if needed). Python snippets run after python run_pipeline.py. DAX measures must be created separately in Power BI."
+      ],
+      [
+        "Evidence",
+        "AUTOMATED labels refer to actual data/SQL exercise checks. USER-VERIFIED — pending means no native DAX/UI result is claimed. See reports/exercise_verification.json and powerbi/EXPECTED_VALUES.md."
+      ],
+      [
+        "Honesty",
+        "All customer/retailer data is synthetic. Stats NZ benchmarks are real aggregates. Do not claim realised revenue uplift or employer experience. STAR outlines become personal examples only after you perform and understand the work."
+      ],
+      [
+        "Interview process",
+        "The source sample supports competency panels, possible technical exercises and reference checks; employers differ. Ask the recruiter about format, timing and permitted tools. MBIE is one documented public-sector process."
+      ],
+      [
+        "Baseline and updates",
+        "The workbook and PDF are versioned study assets for the delivered baseline. The Python pipeline rebuilds analytical outputs and the PDF from canonical JSON; the supplied workbook remains the reviewed study edition. Changing seed or definitions requires updating canonical interview content and workbook together."
+      ],
+      [
+        "Reading",
+        "Headers are frozen and table filters are enabled. Scroll horizontally to answers/refs. The PDF contains the same complete text in a portrait reading layout. No Excel formulas or macros are required."
+      ],
+      [
+        "Background",
+        "Tailor explanations to your three years of Excel reporting, intermediate SQL, basic Python and .NET experience. Practise for Auckland analyst roles; use DS statistics questions as a bridge, not a claim of predictive-model deployment."
+      ]
+    ],
+    "Questions": [
+      [
+        "ID",
+        "Category",
+        "Sub-topic",
+        "Role (DA / DS / Both)",
+        "Level",
+        "Question",
+        "Model Answer",
+        "Key Points the Interviewer Listens For",
+        "Likely Follow-up",
+        "Common Mistakes",
+        "Repo Reference"
+      ],
+      [
+        "Q01",
+        "Project design",
+        "Business case",
+        "Both",
+        "Junior",
+        "Give a 30-second explanation of this project.",
+        "Harbour Retail is a fictional NZ retailer. I built a seeded Python pipeline, independent SQL transformations and a Power BI project to analyse sales, margin and customer activity. The baseline has 100,000 purchase orders and NZ$27,248,221.10 net sales across 16 regions. Real Stats NZ aggregates inform seasonality and regional allocation; customer transactions are synthetic.",
+        "Purpose; scale; honest synthetic label",
+        "Which decision should the commercial director make first?",
+        "Presenting simulated revenue as an employer result",
+        "README.md; reports/INSIGHT_REPORT.md"
+      ],
+      [
+        "Q02",
+        "Project design",
+        "Architecture",
+        "Both",
+        "Mid",
+        "Walk from source to an executive KPI.",
+        "Pinned Stats NZ extracts feed seeded generation. Cleaning normalises labels, removes 250 exact duplicates and quarantines 40 invalid rows. Python and SQL independently calculate a 194,172-row ledger. A star model exposes 21 DAX measures; Net Sales divides summed integer cents by 100. Documentation and expected values accompany the PBIP, with native checks pending.",
+        "Lineage; validation boundary; independent calculation",
+        "Where could a silent error survive a successful refresh?",
+        "Starting at a chart and omitting source contracts",
+        "run_pipeline.py; src/warehouse.py; powerbi/measures.dax"
+      ],
+      [
+        "Q03",
+        "Project design",
+        "Grain",
+        "Both",
+        "Mid",
+        "Why are there 194,172 fact rows but only 100,000 orders?",
+        "The fact grain is an event line, not an order. There are 186,001 sale lines and 8,171 return lines. A basket can contain multiple products; a later return reuses its order ID and references an original sale line. Count distinct order IDs only on Sale events for purchase orders.",
+        "Grain before aggregation; event versus entity",
+        "What changes for partial returns?",
+        "COUNT(*) as orders; counting returns as new purchases",
+        "src/generation.py; src/analysis.py:kpis"
+      ],
+      [
+        "Q04",
+        "Project design",
+        "SQL engines",
+        "DA",
+        "Mid",
+        "Why provide T-SQL and DuckDB?",
+        "T-SQL demonstrates the Microsoft-oriented stack in the sampled Auckland ads, including indexes and a parameterised procedure. DuckDB provides an offline reproducible execution path. Independent transforms reconcile all seven monetary fields and all 20,000 RFM records. SQL Server also passed native execution; DuckDB is not a substitute for testing Power BI RLS.",
+        "Portability; dialect differences; actual verification",
+        "Which features are deliberately not portable?",
+        "Claiming DuckDB validates SQL Server procedures or Service security",
+        "src/warehouse.py; docs/VERIFICATION.md"
+      ],
+      [
+        "Q05",
+        "Project design",
+        "Reproducibility",
+        "Both",
+        "Mid",
+        "What makes your figures reproducible?",
+        "The baseline pins Python dependencies, seed 20261129, observed dates and benchmark file hashes. Paths resolve from the repository. The generator and cleaning use deterministic operations; money uses integer arithmetic. A clean-state run and repeated fact hash test verify the data. Elapsed times and environment metadata naturally differ between runs.",
+        "Data versus environment determinism; frozen sources",
+        "What if Stats NZ revises the same download?",
+        "A random seed alone guarantees every environment",
+        "config/config.yaml; config/benchmark_extracts.json; src/utils.py"
+      ],
+      [
+        "Q06",
+        "Project design",
+        "Trade-offs",
+        "Both",
+        "Senior",
+        "What prevents this from being a production customer platform?",
+        "It is a complete reproducible portfolio pipeline, not an operated enterprise service. It rebuilds a dedicated database, uses full-line returns and static customer regions, and lacks real consent records, incremental change capture, service monitoring and access provisioning. Native Power BI interaction checks are explicitly pending. Those boundaries are documented rather than hidden behind the word production.",
+        "Scope honesty; operational requirements",
+        "How would you prioritise an incremental-load design?",
+        "Calling a local successful run a production deployment",
+        "docs/METHODOLOGY.md; docs/VERIFICATION.md"
+      ],
+      [
+        "Q07",
+        "Business",
+        "Margin",
+        "DA",
+        "Junior",
+        "What does the 34.46% margin mean?",
+        "Gross profit of NZ$9,389,641.66 divided by net sales of NZ$27,248,221.10 gives 34.4596501384%. This excludes GST and reverses returned costs. It is gross margin: rent, payroll, delivery and other overheads are absent. The ratio is calculated from aggregate money, not an average of line margins.",
+        "Consistent GST basis; weighted ratio",
+        "Could a region with higher sales have lower profit?",
+        "Calling gross margin net profit",
+        "reports/metrics.json; powerbi/measures.dax:Gross Margin"
+      ],
+      [
+        "Q08",
+        "Business",
+        "Regional priorities",
+        "DA",
+        "Mid",
+        "Why focus the operational review on Auckland?",
+        "Auckland contributes NZ$10,775,314.50 and 39,528 purchase orders, 39.55% of simulated sales. It is the largest exposure and the user's target job market. I would investigate mix and comparable-store drivers before changing resources. Size is partly determined by Stats NZ calibration, so this is not evidence that Auckland managers outperform others.",
+        "Materiality; calibration; fair comparisons",
+        "What normalisation would you use for branch comparisons?",
+        "Equating larger regional totals with better management",
+        "reports/regional_performance.csv; reports/INSIGHT_REPORT.md"
+      ],
+      [
+        "Q09",
+        "Business",
+        "Comparable periods",
+        "DA",
+        "Mid",
+        "Sales grew 2.59%; what exactly did you compare?",
+        "FY2027 YTD covers 01/04/2026–30/09/2026 and has NZ$3,692,954.24 net sales. The matching six months in FY2026 have NZ$3,599,759.05. Their ratio minus one is 2.5889285562%. Comparing with the full FY2026 NZ$7,864,381.06 would confuse incomplete-year coverage with performance.",
+        "Explicit dates; valid denominator",
+        "What if the selected cutoff is 31 March?",
+        "Comparing six months with twelve months",
+        "reports/metrics.json; src/analysis.py:scope_definitions"
+      ],
+      [
+        "Q10",
+        "Business",
+        "Orders and AOV",
+        "DA",
+        "Mid",
+        "How can sales rise while orders fall?",
+        "Comparable YTD orders change from 13,102 to 13,095 while net sales rise. Event-period AOV rises from NZ$274.75 to NZ$282.01. Price uplift, product/quantity mix, discounting and return timing can explain this; the data does not prove a single driver. Decompose them before making a volume-growth claim.",
+        "Sales = orders × AOV; distinguish drivers",
+        "How would you isolate a mix effect?",
+        "Describing revenue growth as customer growth",
+        "reports/expected_values.csv; src/generation.py"
+      ],
+      [
+        "Q11",
+        "Business",
+        "Category diagnosis",
+        "DA",
+        "Mid",
+        "Electronics margin is 21.73%; what would you recommend?",
+        "First acknowledge that Electronics has a deliberately higher synthetic cost ratio. Check discounts, item mix, returns and cost accuracy, then inspect low-margin baskets. A real intervention could test discount changes with contribution-profit and conversion guardrails. I have not run that commercial test and cannot claim recovered profit.",
+        "Validate cause; propose measurable action",
+        "What outcome would stop the test?",
+        "Assuming a category ranking proves poor pricing decisions",
+        "reports/category_performance.csv; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q12",
+        "Business",
+        "Customer definition",
+        "Both",
+        "Mid",
+        "Why is the all-history repeat rate 76.93%?",
+        "12,468 registered customers made at least two purchase orders out of 16,207 registered active customers: 76.9297217252%. It excludes guest key zero and is specific to the selected 3.5-year history. The comparable six-month rates are much lower because the purchase opportunity window is shorter.",
+        "Population; numerator; denominator; time window",
+        "Why not divide by 20,000?",
+        "Treating guest key zero as one highly loyal customer",
+        "src/analysis.py:kpis; reports/metrics.json"
+      ],
+      [
+        "Q13",
+        "Sourcing and quality",
+        "Real versus synthetic",
+        "Both",
+        "Junior",
+        "Which records are real?",
+        "The 84 monthly sector observations, 16 regional observations and 14 quarterly national observations come from Stats NZ. All 100,000 purchase orders and 20,000 registered customer records are generated. The benchmark archive and extract manifests preserve source identifiers and hashes. No confidential retail microdata was obtained.",
+        "Clear provenance; aggregate versus person data",
+        "Does realistic seasonality make customers representative?",
+        "Calling adapted aggregate patterns real customer data",
+        "config/sources.json; data/sample; docs/DATA_DICTIONARY.md"
+      ],
+      [
+        "Q14",
+        "Sourcing and quality",
+        "Licensing",
+        "Both",
+        "Mid",
+        "Can you put these inputs on GitHub?",
+        "The selected Stats NZ aggregates use CC BY 4.0, with attribution and changes documented. The repo retains original URLs and states that Stats NZ does not endorse it. Synthetic data and authored code use MIT. Logos and other separately protected material are not copied. Source licence terms should be rechecked when adding a new dataset.",
+        "Separate licences; attribution; adaptations",
+        "What would you do if the next source forbids redistribution?",
+        "Assuming all publicly downloadable files are unrestricted",
+        "THIRD_PARTY_NOTICES.md; config/sources.json"
+      ],
+      [
+        "Q15",
+        "Sourcing and quality",
+        "Benchmark comparability",
+        "Both",
+        "Mid",
+        "Why not estimate market share by dividing your sales by ECT?",
+        "ECT includes GST and covers electronic cards, while RTS excludes GST and includes different payment methods. The fictional retailer's scope also differs. The project compares normalised monthly patterns, not absolute market shares. Even dividing by 1.15 would not repair payment and industry coverage differences.",
+        "Units; coverage; denominator validity",
+        "Why normalise each sector separately?",
+        "Treating a GST adjustment as full comparability",
+        "src/ingestion.py; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q16",
+        "Sourcing and quality",
+        "Date parsing",
+        "Both",
+        "Mid",
+        "Describe a subtle source-ingestion bug.",
+        "Stats NZ uses text periods such as 2026.10. Parsing them as floating point changes October's .10 to .1, which can be mistaken for January. I preserved Period as text at archive ingestion and added month-continuity/October checks. Frozen extracts contain 42 distinct months per selected sector.",
+        "Root cause; preventive test; representation",
+        "What other identifiers should stay text?",
+        "Treating a display-format change as a safe date parser",
+        "src/ingestion.py; tests/test_data.py"
+      ],
+      [
+        "Q17",
+        "Sourcing and quality",
+        "Duplicate policy",
+        "DA",
+        "Mid",
+        "Why not drop duplicates on line_id?",
+        "A byte-equivalent duplicate can safely be removed: the baseline removes 250. Two different records sharing a line ID indicate a conflict, so cleaning fails rather than choosing whichever arrives first. Deduplicating only on the key could discard a valid correction or hide financial inconsistency.",
+        "Exact duplicates versus conflicting business keys",
+        "How would real correction events be represented?",
+        "keep='first' without a business rule",
+        "src/cleaning.py; tests/test_data.py"
+      ],
+      [
+        "Q18",
+        "Sourcing and quality",
+        "Quarantine",
+        "Both",
+        "Junior",
+        "What happened to the 40 invalid rows?",
+        "They remain in quarantine.csv with failure reasons and are excluded from the clean ledger. Ten rows each have an invalid date, invalid quantity, unknown product key or negative unit amount. The pipeline never silently invents valid prices. A real feed would additionally alert an owner and track rejection rates and correction deadlines.",
+        "Audit trail; exclusion; ownership",
+        "When should a reject stop the whole load?",
+        "Deleting rejected rows without retaining evidence",
+        "reports/quality.json; data/processed/quarantine.csv"
+      ],
+      [
+        "Q19",
+        "Sourcing and quality",
+        "NZ calendar",
+        "DA",
+        "Mid",
+        "How do you model NZ public holidays accurately?",
+        "A complete date dimension marks national holidays, including Matariki, while a store-date calendar uses the store town's subdivision for anniversaries. The 16 statistical regions do not map perfectly to historical holiday provinces. Tests assert Matariki dates, including 20/06/2025 and 10/07/2026. Holidays are labels; the generator does not claim estimated holiday uplift.",
+        "National versus local; observed dates",
+        "Why not put every anniversary on DimDate?",
+        "Assigning one anniversary to all NZ stores",
+        "src/generation.py:make_calendar; tests/test_data.py"
+      ],
+      [
+        "Q20",
+        "Sourcing and quality",
+        "Returns",
+        "Both",
+        "Mid",
+        "Which invariants make a return valid?",
+        "A return points to exactly one earlier Sale line, occurs later, has matching keys, price, cost and discount, and reverses the full quantity and money. Only one return per original line is permitted here. The baseline has 8,171 return lines; partial returns and exchanges are explicitly outside scope.",
+        "Referential and financial integrity; event time",
+        "How would you support two partial returns?",
+        "Checking only that return quantity is negative",
+        "src/cleaning.py; sql/tsql/05_data_quality.sql"
+      ],
+      [
+        "Q21",
+        "SQL",
+        "Join cardinality",
+        "Both",
+        "Junior",
+        "How can a product join double revenue?",
+        "If dim_product contains duplicate product keys, joining it to the fact repeats each matching event. The project enforces dimension primary keys and pandas many_to_one merges. Reconcile 194,172 fact rows and NZ$27,248,221.10 before and after enrichment. A correct join predicate is insufficient when the dimension itself violates uniqueness.",
+        "Cardinality; pre/post controls",
+        "Would DISTINCT fix the underlying problem?",
+        "Using DISTINCT to mask a bad dimension",
+        "src/reporting.py; sql/tsql/01_ddl.sql"
+      ],
+      [
+        "Q22",
+        "SQL",
+        "CTEs",
+        "DA",
+        "Mid",
+        "Explain the RFM CTE sequence.",
+        "customer_totals left-joins all registered customers to eligible events and calculates last purchase, window frequency and monetary. recency converts last purchase to days before the cutoff. scores assigns fixed bands. The final CASE applies ordered segment rules. Left join retains non-buyers, so the SQL population remains 20,000.",
+        "Population preservation; staged logic; CASE order",
+        "Where must the date predicate go to retain non-buyers?",
+        "Putting right-table filters in WHERE and losing null matches",
+        "sql/tsql/04_analysis.sql"
+      ],
+      [
+        "Q23",
+        "SQL",
+        "Window functions",
+        "Both",
+        "Mid",
+        "Why use LAG with 12 for YoY?",
+        "vw_monthly_performance first creates one row for every observed month from DimDate, including zero-sale months. Only then does LAG(net_sales_cents,12) refer to the same month a year earlier. On a sparse month series, the twelfth previous row could be a different elapsed period. The first 12 months have a null comparator.",
+        "Dense time axis; row versus time offset",
+        "What does the first 3-month rolling value contain?",
+        "Using a 12-row offset on missing months",
+        "sql/tsql/04_analysis.sql; reports/sql_monthly_performance.csv"
+      ],
+      [
+        "Q24",
+        "SQL",
+        "Conditional aggregation",
+        "DA",
+        "Mid",
+        "How do you avoid counting returns as purchases in SQL?",
+        "Use COUNT(DISTINCT CASE WHEN event_type='Sale' THEN order_id END). SUM(net_sales_cents) still includes signed return events. These intentionally use different row conditions because orders describe purchases whereas revenue describes event-period financial recognition. The full baseline is 100,000 orders, not 194,172 rows.",
+        "Different measures can need different filters",
+        "How would a return-only date appear?",
+        "Applying a global Sale filter to net revenue",
+        "src/warehouse.py:sql_kpis_query"
+      ],
+      [
+        "Q25",
+        "SQL",
+        "Integer money",
+        "Both",
+        "Mid",
+        "Why BIGINT cents instead of FLOAT revenue?",
+        "Seven monetary fields use integer cents so discounts, GST and returns reconcile exactly. The net-sales total is 2,724,822,110 cents, already beyond a signed 32-bit integer. BIGINT avoids that overflow. FLOAT is suitable for displayed ratios, compared with a tolerance, but not the source-of-truth money ledger.",
+        "Overflow; rounding; exact equality",
+        "How would DECIMAL(19,2) compare?",
+        "Using INT totals or tolerances to hide money differences",
+        "sql/tsql/03_transform.sql; src/utils.py:rounded_percent"
+      ],
+      [
+        "Q26",
+        "SQL",
+        "Indexes",
+        "DA",
+        "Senior",
+        "Why index region/date and customer/date?",
+        "Regional performance filters by region and a date interval; customer analysis groups and filters by customer/time. These indexes reflect those access paths. Their benefit depends on selectivity, table size and SQL Server plans. I do not claim a measured speed-up; assess logical reads and actual plans and balance read benefits against load/storage cost.",
+        "Workload-led design; measurement; write cost",
+        "Would reversing index key order help every query?",
+        "Every index always makes a query faster",
+        "sql/tsql/01_ddl.sql"
+      ],
+      [
+        "Q27",
+        "SQL",
+        "Stored procedure",
+        "DA",
+        "Mid",
+        "What does usp_region_performance protect against?",
+        "It accepts a region key and two date parameters, rejects a reversed interval or unknown region, and returns aggregate money and purchase orders. The Auckland baseline is 1,077,531,450 sales cents, 372,310,710 profit cents and 39,528 orders. It uses typed parameters, not concatenated user SQL.",
+        "Typed inputs; validation; exact control",
+        "What should an empty valid date interval return?",
+        "String concatenation or calling a procedure RLS",
+        "sql/tsql/04_analysis.sql; reports/sqlserver_verification.json"
+      ],
+      [
+        "Q28",
+        "SQL",
+        "Cross-engine proof",
+        "Both",
+        "Senior",
+        "Is a matching total enough to prove transformations agree?",
+        "No: errors can cancel. This project compares every line's seven monetary fields, every customer's RFM fields/segment, and five KPI scopes. Counts and cents are exact; ratios allow 1e-9 absolute difference. Separate data-quality queries also check identities and return references. Common source assumptions can still be wrong in both implementations.",
+        "Granularity; independent formulas; shared-assumption risk",
+        "How would you test a deliberately corrupted return?",
+        "Only comparing one grand total",
+        "src/warehouse.py:verify_duckdb; tests/test_warehouse.py"
+      ],
+      [
+        "Q29",
+        "Python",
+        "Vectorisation",
+        "Both",
+        "Mid",
+        "Where does pandas replace row-by-row work?",
+        "Cleaning uses vectorised numeric/date conversion and masks, and monetary fields use Series arithmetic. Aggregations group event rows to customers or months. Store calendar generation loops over only 40 stores, where readability outweighs micro-optimisation. The main ledger has 194,172 rows, and profiling should precede any more complex optimisation.",
+        "Scale-aware choices; readability",
+        "When would chunked ingestion become necessary?",
+        "Replacing every loop without measuring it",
+        "src/cleaning.py; src/analysis.py; src/generation.py"
+      ],
+      [
+        "Q30",
+        "Python",
+        "Missing values",
+        "Both",
+        "Mid",
+        "Why is a never-buyer's recency null?",
+        "Zero recency would falsely mean a purchase on 30/09/2026. A registered customer with no observed purchase has no last-purchase date, so recency remains null and the recency score defaults to 1. Frequency and monetary are valid zero totals. SQL and pandas reconcile the same 20,000-row population.",
+        "Missing versus zero; business meaning",
+        "How do you compare nulls across engines?",
+        "fillna(0) on every numeric field",
+        "src/analysis.py:rfm; tests/test_data.py"
+      ],
+      [
+        "Q31",
+        "Python",
+        "Determinism",
+        "Both",
+        "Junior",
+        "Why use a Generator rather than a global random seed?",
+        "np.random.default_rng(seed) makes the random state explicit and local. Seed 20261129 reproduces the baseline with pinned NumPy and the same call order. Adding an extra random draw upstream can change downstream records, so reproducibility also requires versioned code and inputs. Deterministic tests compare actual outputs.",
+        "Local state; call order; versioning",
+        "How would independent random streams help?",
+        "Assuming the same seed preserves rows after any code change",
+        "src/generation.py; config/config.yaml"
+      ],
+      [
+        "Q32",
+        "Python",
+        "Configuration",
+        "DA",
+        "Mid",
+        "Why resolve paths from __file__?",
+        "src/utils.py defines the repository root relative to its module, so data paths do not depend on the user's shell directory. Configuration is loaded from that root. Power BI requires a local DataFolder string, which the builder refreshes for each checkout. Secrets are not stored in the YAML or generated model.",
+        "Portable paths; local connection exception",
+        "How would this change for cloud object storage?",
+        "Hard-coding an author's OneDrive path in Python logic",
+        "src/utils.py; src/powerbi.py"
+      ],
+      [
+        "Q33",
+        "Python",
+        "Testing",
+        "Both",
+        "Mid",
+        "What makes these tests useful rather than tautological?",
+        "They assert business invariants and boundary behaviour: full return reversal, guest exclusion, duplicate conflicts, October source parsing, FY/Matariki dates and missing denominators. Independent SQL computes values rather than reading Python's derived money. A deterministic-seed test checks regeneration; schema checks have the narrower purpose of file-structure validation.",
+        "Behavioural contracts; boundaries; independence",
+        "Which test cannot prove Power BI loads?",
+        "Testing only that a function returns the value it just assigned",
+        "tests/test_data.py; tests/test_powerbi.py"
+      ],
+      [
+        "Q34",
+        "Python",
+        "Logging and failures",
+        "DA",
+        "Mid",
+        "How should the pipeline behave when a validation fails?",
+        "It raises an error with a meaningful cause and does not report completion. Rejected source rows are retained where quarantine is the specified policy. Logs record row counts and test output; verification.json records actual checks. A failed test process propagates as a nonzero failure rather than being hidden in a successful chart export.",
+        "Fail visibly; distinguish reject policy",
+        "How would scheduled monitoring detect a stale refresh?",
+        "Catching every exception and printing success",
+        "run_pipeline.py; src/utils.py:configure_logging"
+      ],
+      [
+        "Q35",
+        "Statistics",
+        "Bootstrap unit",
+        "DS",
+        "Mid",
+        "Why resample customers instead of order lines?",
+        "Repeated orders from one customer can be correlated. The bootstrap groups by registered customer and retains that cluster's cross-channel spending/counts, while each anonymous guest order is its own cluster. There are 33,950 clusters and 500 seeded resamples. Resampling individual lines would exaggerate the apparent independent sample size.",
+        "Dependence; estimand; guest limitation",
+        "Could store-level dependence remain?",
+        "Treating 194,172 event lines as independent people",
+        "src/analysis.py:bootstrap_order_values"
+      ],
+      [
+        "Q36",
+        "Statistics",
+        "Interpretation",
+        "Both",
+        "Mid",
+        "Interpret the channel comparison interval.",
+        "Online minus Store mean sale-order value is approximately -NZ$5.20, with a 95% percentile bootstrap interval from -NZ$9.04 to -NZ$1.31. This describes resampling variability under the synthetic cluster model. It is not a 95% probability that a fixed true effect lies there, and it does not prove switching channels lowers spend.",
+        "Direction; uncertainty; noncausal interpretation",
+        "Why is this not the executive AOV?",
+        "Calling an observational difference a treatment effect",
+        "reports/statistics.json; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q37",
+        "Statistics",
+        "Calibration",
+        "DS",
+        "Senior",
+        "Does a 0.9721 benchmark correlation validate realism?",
+        "It shows the synthetic monthly pattern follows the weighted ECT inputs used to generate it. This is a calibration diagnostic, not out-of-sample validation. Individual behaviour, costs and promotions are still assumptions. A convincing external validation would require withheld, comparable observations and explicit acceptance criteria.",
+        "Circularity; external validation; scope",
+        "What would you hold out if you had real transaction data?",
+        "Reporting input-fit correlation as predictive accuracy",
+        "reports/insights.json; src/reporting.py"
+      ],
+      [
+        "Q38",
+        "Statistics",
+        "Confounding",
+        "DS",
+        "Mid",
+        "What could explain lower online basket value?",
+        "Online orders receive extra promotions in the generator, and price/category/quantity mix can differ by chance or design. Year also affects channel probability and price. An adjusted observational analysis could control measured factors but would not remove unmeasured confounding. A randomised intervention is needed for a defensible causal channel-policy estimate.",
+        "Known mechanism; confounding; design",
+        "Which covariates might be downstream of a promotion?",
+        "A small interval proves causation",
+        "src/generation.py; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q39",
+        "Statistics",
+        "Experiment design",
+        "DS",
+        "Senior",
+        "Design a real test for the 981 At risk customers.",
+        "First verify permission, eligibility and current counts using real data; 981 is only this synthetic baseline. Randomise eligible customers to outreach or holdout, stratify if necessary, predeclare incremental gross profit and observation length, and monitor opt-outs and complaints. Determine sample size from a minimum worthwhile effect and variance; do not promise power from 981 alone.",
+        "Unit; holdout; metric; power; ethics",
+        "How would you handle customers in one household?",
+        "Claiming the portfolio already delivered retention uplift",
+        "reports/segment_performance.csv; docs/ETHICS_PRIVACY.md"
+      ],
+      [
+        "Q40",
+        "Statistics",
+        "Censoring",
+        "Both",
+        "Senior",
+        "Why is the last month's return rate potentially misleading?",
+        "Returns have delays of 1–30 days and events after 30/09/2026 are excluded. Recent purchases have less time to return, so eventual return outcomes are right-censored. The dashboard reports event-period returned units divided by sold units, not cohort return probability. A matured-cohort analysis would compare purchases with equal follow-up.",
+        "Censoring; event versus cohort denominator",
+        "How would you choose a maturation window?",
+        "Interpreting the September rate as eventual product quality",
+        "src/generation.py; powerbi/measures.dax:Return Unit Rate"
+      ],
+      [
+        "Q41",
+        "Power BI and modelling",
+        "Star schema",
+        "DA",
+        "Mid",
+        "Why use single-direction dimension filters?",
+        "Six dimensions filter FactSales, and Region/Customer also filter the fixed RFM snapshot. Single-direction relationships make filter paths predictable. Linking Region to Store and Customer as well as FactSales would create alternative paths; this model avoids that. Regional RLS also filters dimension labels directly so unauthorised stores/customers do not remain visible.",
+        "Filter graph; ambiguity; label security",
+        "When is a bidirectional bridge justified?",
+        "Turning on Both everywhere to make a visual work",
+        "src/powerbi.py:build_model; powerbi/BUILD_GUIDE.md"
+      ],
+      [
+        "Q42",
+        "Power BI and modelling",
+        "CALCULATE",
+        "DA",
+        "Mid",
+        "Explain CALCULATE in Purchase Orders.",
+        "CALCULATE evaluates DISTINCTCOUNT(FactSales[order_id]) with event_type='Sale' added or replacing a filter on that column. Existing region/date/channel filters remain. COALESCE turns an empty purchase count into zero. On the Auckland whole-history slice the expected count is 39,528; the underlying DAX execution remains a user check.",
+        "Filter modification; retained context; blanks",
+        "How would KEEPFILTERS change an existing Return filter?",
+        "Saying CALCULATE simply adds rows together",
+        "powerbi/measures.dax:Purchase Orders; powerbi/EXPECTED_VALUES.md"
+      ],
+      [
+        "Q43",
+        "Power BI and modelling",
+        "Context transition",
+        "DA",
+        "Senior",
+        "How does Repeat Customers count orders per person?",
+        "FILTER iterates the visible DimCustomer keys. Referencing [Purchase Orders] inside that row context invokes measure evaluation with context transition, so each customer's filter reaches FactSales. Keys above zero with at least two orders are counted. The all-history control is 12,468. Counting rows in the fact would count lines, not repeat customers.",
+        "Iteration; measure context transition; grain",
+        "What if you wrote a raw DISTINCTCOUNT without CALCULATE inside FILTER?",
+        "Ignoring row context or including the guest key",
+        "powerbi/measures.dax:Repeat Customers"
+      ],
+      [
+        "Q44",
+        "Power BI and modelling",
+        "Time intelligence",
+        "DA",
+        "Mid",
+        "How is the April financial YTD calculated?",
+        "The measure finds the selected maximum date, caps it at 30/09/2026 and derives the most recent 1 April. CALCULATE removes date filters and applies that inclusive interval while keeping other dimensions. The default YTD result is NZ$3,692,954.24. Prior YTD shifts the same cutoff back twelve months.",
+        "Complete calendar; date-only filter removal",
+        "Why not remove filters from the entire fact?",
+        "Using calendar YTD or comparing to a full prior year",
+        "powerbi/measures.dax:Fiscal YTD Net Sales"
+      ],
+      [
+        "Q45",
+        "Power BI and modelling",
+        "Blank handling",
+        "DA",
+        "Mid",
+        "Why use DIVIDE instead of the slash operator for rates?",
+        "DIVIDE returns blank by default when the denominator is zero or absent. A missing margin or repeat-rate denominator is not evidence of 0% performance. Monetary counts use explicit coalescing only where zero is semantically meaningful. Unknown-user RLS should show no revenue and zero purchase/active counts, not a plausible whole-company result.",
+        "Semantics; safe denominator; security scope",
+        "When would a zero alternate result be acceptable?",
+        "Blank-to-zero conversion on every KPI",
+        "powerbi/measures.dax; powerbi/EXPECTED_VALUES.md"
+      ],
+      [
+        "Q46",
+        "Power BI and modelling",
+        "Power Query",
+        "DA",
+        "Mid",
+        "Explain the CSV versus SQL source switch.",
+        "Each M query uses DataBackend to choose a parameterised Sql.Database table/view or a UTF-8 CSV in DataFolder, promotes CSV headers and applies explicit types with en-NZ culture. Dates are ISO in files; integer cents remain Int64. Use --sqlserver before choosing SQLServer, and verify the same controls after refresh.",
+        "Source parity; explicit types; parameters",
+        "Where could query folding apply?",
+        "Assuming changing a parameter also creates the SQL database",
+        "powerbi/power_query.m; powerbi/BUILD_GUIDE.md"
+      ],
+      [
+        "Q47",
+        "Power BI and modelling",
+        "RLS",
+        "DA",
+        "Senior",
+        "Describe regional-manager security and its tests.",
+        "SecurityUserRegion maps fictional UPNs to permitted region keys. RegionalManager filters the region, store and customer dimensions plus the mapping table. manager.region02@example.com should see only Auckland: NZ$10,775,314.50 and 39,528 orders. Unknown@example.com must see no transactions. Native View as and Service Viewer-role tests are USER-VERIFIED pending, not claimed executed.",
+        "Fail closed; dimension labels; role testing",
+        "Why can a workspace administrator see more?",
+        "Confusing slicers or page filters with access control",
+        "src/powerbi.py; powerbi/USER_VERIFICATION.csv"
+      ],
+      [
+        "Q48",
+        "Power BI and modelling",
+        "Snapshot behaviour",
+        "Both",
+        "Mid",
+        "Why does a date slicer not change RFM segment membership?",
+        "RFM is a stored snapshot at 30/09/2026, calculated on a fixed window before loading. It links to region/customer, not DimDate. The 20,000 rows therefore remain fixed under date/channel/product filters. A dynamic RFM model would need a different calculation contract and performance design; the report states the snapshot date.",
+        "Semantic contract; fixed versus dynamic features",
+        "What if stakeholders demand monthly historical segments?",
+        "Displaying a static segment as if it were recalculated",
+        "src/analysis.py:rfm; powerbi/EXPECTED_VALUES.md"
+      ],
+      [
+        "Q49",
+        "Power BI and modelling",
+        "Navigation and parameters",
+        "DA",
+        "Mid",
+        "What do the field parameter, bookmarks and drill-through add?",
+        "The Regions page switches Net Sales, Gross Profit and Gross Margin using a native field parameter. Navigation bookmarks move between Executive and Customers without resetting data selections. RegionDetail is a hidden drill-through target and MarginTooltip is a report tooltip. Their file definitions exist, but native interactions must be checked against the build guide.",
+        "Purpose; state semantics; verification boundary",
+        "How do you prevent a bookmark from resetting slicers?",
+        "Calling schema-valid files proof of working navigation",
+        "powerbi/BUILD_GUIDE.md; powerbi/wireframes.json"
+      ],
+      [
+        "Q50",
+        "Power BI and modelling",
+        "Accessibility",
+        "DA",
+        "Mid",
+        "How would you verify report accessibility?",
+        "Every supplied visual has alt text and a unique tab order. The theme uses dark text and restrained colours, with numeric labels instead of colour-only meaning. The user checklist requires keyboard traversal, readable values, high-contrast review and inspection for clipping at normal zoom. Static properties alone cannot prove screen-reader or native rendering behaviour.",
+        "Keyboard; contrast; meaning beyond colour",
+        "What would your alt text say for the Auckland chart?",
+        "Only changing a theme colour and declaring accessibility",
+        "tests/test_powerbi.py; powerbi/BUILD_GUIDE.md"
+      ],
+      [
+        "Q51",
+        "Governance and NZ ethics",
+        "Privacy",
+        "Both",
+        "Mid",
+        "How would the Privacy Act change a real customer implementation?",
+        "This project has synthetic labels and no real PII. A real version would need purpose-limited collection, notices, secure access, access/correction processes, retention and disclosure controls. Indirect enrichment also requires considering IPP3A, effective 01/05/2026, subject to exceptions. RLS does not by itself establish Privacy Act compliance.",
+        "Collection and lifecycle controls; current IPP3A",
+        "What personal data would you omit from the semantic model?",
+        "Treating a hashed ID as guaranteed anonymity",
+        "docs/ETHICS_PRIVACY.md"
+      ],
+      [
+        "Q52",
+        "Governance and NZ ethics",
+        "Māori data sovereignty",
+        "Both",
+        "Senior",
+        "How does Māori data sovereignty apply here?",
+        "The project does not infer ethnicity from region or names and claims no Māori endorsement. If Māori data or consequential community decisions were introduced, engage appropriate Māori partners on authority, purpose, stewardship, access and benefit, guided by Te Mana Raraunga. Statistical region coverage is not evidence that Māori interests have been represented.",
+        "Authority; partnership; no proxy inference",
+        "Who decides whether reuse is appropriate?",
+        "Adding labels without meaningful participation",
+        "docs/ETHICS_PRIVACY.md; docs/RESEARCH.md"
+      ],
+      [
+        "Q53",
+        "Governance and NZ ethics",
+        "Bias",
+        "Both",
+        "Senior",
+        "What fairness issues could RFM introduce?",
+        "Frequent, high-spending registered customers score better by design. New buyers, guests and people using other payment methods may be underrepresented. A low score must not justify denying service. This project has no lawful demographic ground truth, so it cannot claim a validated group-fairness audit. Monitor consequences with appropriate governance in a real deployment.",
+        "Selection bias; intended use; limits",
+        "How would you assess a contact policy's harms?",
+        "Inferring ethnicity from geography to manufacture fairness metrics",
+        "docs/ETHICS_PRIVACY.md; src/analysis.py:rfm"
+      ],
+      [
+        "Q54",
+        "Governance and NZ ethics",
+        "Algorithm Charter",
+        "Both",
+        "Mid",
+        "Is the Algorithm Charter mandatory for this retailer?",
+        "The Charter is a government initiative; this fictional private-retailer project does not claim signatory status or a binding requirement under it. Its transparency, partnership, privacy and oversight themes still inform publication of assumptions, explainable segmentation and human review. Legal obligations and voluntary design principles should not be conflated.",
+        "Accurate applicability; useful principles",
+        "How would you make an automated decision contestable?",
+        "Claiming certification or legal compliance from a checklist",
+        "docs/ETHICS_PRIVACY.md"
+      ],
+      [
+        "Q55",
+        "Communication",
+        "Executive narrative",
+        "DA",
+        "Mid",
+        "Present one insight and a next action in one minute.",
+        "Auckland accounts for 39.55% of simulated sales, so it is the largest operational exposure. Electronics has a 21.73% margin, partly built into the synthetic cost assumptions. I would validate item costs and discount mix before proposing a controlled pricing test. The decision is an investigation priority, not a proven savings opportunity.",
+        "Insight; implication; action; limitation",
+        "What would you show on one slide?",
+        "Reading every chart or inventing monetary impact",
+        "reports/INSIGHT_REPORT.md"
+      ],
+      [
+        "Q56",
+        "Communication",
+        "Metric dispute",
+        "Both",
+        "Senior",
+        "A manager says their Excel revenue differs; what do you do?",
+        "Align date cutoff, GST basis, Sale/Return treatment, grain, store/channel mapping and rounding before discussing tools. Reconcile a small order sample to the signed ledger, then isolate the difference by period/region. The authoritative baseline is 2,724,822,110 net-sales cents. Document the agreed definition and rerun both views.",
+        "Shared definition; traceable reconciliation",
+        "How would you communicate a definition change?",
+        "Assuming Power BI is right because it is automated",
+        "docs/METHODOLOGY.md; reports/expected_values.csv"
+      ],
+      [
+        "Q57",
+        "Communication",
+        "Honest limits",
+        "Both",
+        "Mid",
+        "How do you explain pending Power BI verification to a recruiter?",
+        "The PBIP, M, DAX, RLS rules and expected values are supplied and static checks pass. Native Desktop interactions and Service identity behaviour are labelled USER-VERIFIED pending. I would demonstrate them only after personally completing the checklist, recording version and results. Independent SQL agreement supports the data controls, not unexecuted DAX.",
+        "Evidence boundaries; professional candour",
+        "What evidence would upgrade the status?",
+        "Saying everything is tested when only JSON was parsed",
+        "docs/VERIFICATION.md; powerbi/USER_VERIFICATION.csv"
+      ],
+      [
+        "Q58",
+        "Behavioural and competency",
+        "STAR quality",
+        "Both",
+        "Mid",
+        "Tell us about a time you identified a data-quality problem.",
+        "Situation: during this portfolio build, source periods could lose October's trailing zero. Task: preserve monthly benchmark coverage. Action: read periods as text, inspect unique months and add a regression check. Result: the frozen extracts retain 42 months per sector and the pipeline verifies their hashes. This is a portfolio learning example, not an employer incident.",
+        "Specific actions; prevention; truthful ownership",
+        "What would you change in your initial profiling?",
+        "Claiming you caught a real company's financial error",
+        "src/ingestion.py; tests/test_data.py; docs/EXPLAIN_THIS_PROJECT.md"
+      ],
+      [
+        "Q59",
+        "Behavioural and competency",
+        "STAR rigour",
+        "Both",
+        "Mid",
+        "Give an example of going beyond a plausible-looking result.",
+        "Situation: matching chart totals could hide offsetting money errors. Task: establish a defensible ledger. Action: implement independent SQL transformations and compare seven monetary columns for every event plus all RFM rows. Result: 194,172 ledger rows and 20,000 customer records reconciled, including native SQL Server. I can show the evidence without claiming business deployment.",
+        "Own contribution; stronger evidence; measurable result",
+        "What common error could still affect both paths?",
+        "Equating a green chart with an audited business system",
+        "src/warehouse.py; reports/sqlserver_verification.json"
+      ],
+      [
+        "Q60",
+        "Behavioural and competency",
+        "STAR integrity",
+        "Both",
+        "Mid",
+        "Tell us about a time you had to communicate a limitation.",
+        "Situation: the portfolio needed Power BI features, but native UI checks were not run. Task: deliver reviewable work without overstating readiness. Action: provide schema-checked PBIP sources, exact expected KPI controls and a USER-VERIFIED checklist. Result: the reviewer can distinguish executed data/SQL tests from pending rendering/security checks. No fictional stakeholder reaction is claimed.",
+        "Candour; concrete mitigation; no invented success",
+        "How would you handle pressure to remove the caveat?",
+        "Describing a hypothetical conversation as an actual team conflict",
+        "powerbi/BUILD_GUIDE.md; docs/VERIFICATION.md"
+      ],
+      [
+        "Q61",
+        "Curveballs",
+        "Revenue anomaly",
+        "Both",
+        "Senior",
+        "What if a valid period has negative net revenue?",
+        "It can happen when returns of older purchases exceed current sales. The event ledger should retain it rather than clamp sales or AOV to zero. Check return references and period boundaries, explain the event-period definition, and offer a separate purchase-cohort view if needed. Negative monetary RFM values also remain valid.",
+        "Financial meaning; do not cosmetically repair data",
+        "How would margin behave with a negative denominator?",
+        "Clipping negative numbers to make a chart look sensible",
+        "src/analysis.py; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q62",
+        "Curveballs",
+        "Scale",
+        "Both",
+        "Senior",
+        "What would you change for 100 million event lines?",
+        "Profile loading, SQL plans, memory and model size first. Consider incremental ingestion with stable event keys/watermarks, partitioned storage, aggregate tables, columnstore indexes and incremental BI refresh. Preserve exact-cent and dimensional contracts. The current 194,172-row full rebuild provides no measured claim about 100-million-row performance.",
+        "Bottleneck-first; contracts; operational design",
+        "How would you handle late-arriving returns?",
+        "Claiming linear scaling from this small benchmark",
+        "src/warehouse.py; docs/METHODOLOGY.md"
+      ],
+      [
+        "Q63",
+        "Curveballs",
+        "Drift and revisions",
+        "Both",
+        "Senior",
+        "What if a source archive changes at the same URL?",
+        "The download hash check should fail visibly. Investigate whether Stats NZ revised values, schema or release content; preserve the old snapshot, record a new version and rerun calibration/reconciliation. Do not overwrite expected numbers while retaining old interview/CV figures. Source revision is different from random nondeterminism.",
+        "Versioned data; audit trail; fail visibly",
+        "How would you compare two releases?",
+        "Silently accepting revised bytes under an old manifest",
+        "src/ingestion.py; config/sources.json"
+      ],
+      [
+        "Q64",
+        "Curveballs",
+        "ML restraint",
+        "DS",
+        "Mid",
+        "Why did you not train a churn model here?",
+        "The requested analyst project needs descriptive sales and explainable RFM. Synthetic repeat behaviour and an arbitrary Inactive label would not supply a valid real churn target. A predictive project would need a defined outcome/horizon, historical snapshots, leakage-safe time splits and evaluation against a baseline. Project 1 does not pretend RFM scores are calibrated probabilities.",
+        "Problem-led modelling; target validity; leakage",
+        "What label and observation window would you propose?",
+        "Training on the same events used to define the outcome",
+        "docs/METHODOLOGY.md; src/analysis.py:rfm"
+      ],
+      [
+        "Q65",
+        "Curveballs",
+        "Personal ownership",
+        "Both",
+        "Junior",
+        "Which parts can you honestly claim as your own interview experience?",
+        "I should personally run, inspect, modify and explain the project before using first-person build claims. The materials were produced with AI assistance; the evidence is in reproducible code and verification reports. I can describe what I learned and validated, and use my actual three years of Excel reporting for workplace examples without inventing stakeholders or commercial impact.",
+        "Transparency; understanding; real experience",
+        "Show a change you made and explain its test.",
+        "Memorising a generated STAR story as an unperformed personal action",
+        "docs/EXPLAIN_THIS_PROJECT.md; docs/CV_LINKEDIN.md"
+      ],
+      [
+        "Q66",
+        "Curveballs",
+        "First improvement",
+        "Both",
+        "Mid",
+        "If you had one more week, what would you improve first?",
+        "Complete the native Power BI acceptance checklist and add genuine screenshots, then strengthen partial-return/cohort logic and late-arrival tests. Next, compare regional performance after controlling for stores and mix. I would keep the delivered baseline stable and version any extension, instead of adding an unrelated tool or starting Project 2 without approval.",
+        "Prioritisation; known limits; controlled change",
+        "Which improvement reduces the greatest decision risk?",
+        "Adding fashionable ML before validating existing report behaviour",
+        "powerbi/USER_VERIFICATION.csv; docs/METHODOLOGY.md"
+      ]
+    ],
+    "Live_Coding": [
+      [
+        "ID",
+        "Language",
+        "Topic",
+        "Task",
+        "Solution",
+        "Expected output",
+        "Repo Reference",
+        "Verification"
+      ],
+      [
+        "SQL01",
+        "SQL",
+        "Net sales and purchase orders",
+        "Return exact whole-history controls; do not count lines as orders.",
+        "SELECT SUM(net_sales_cents) AS net_sales_cents, COUNT(DISTINCT CASE WHEN event_type='Sale' THEN order_id END) AS purchase_orders FROM fact_sales;",
+        "net_sales_cents=2724822110; purchase_orders=100000",
+        "sql/tsql/03_transform.sql",
+        "AUTOMATED: DuckDB; primary T-SQL also reconciles ledger"
+      ],
+      [
+        "SQL02",
+        "SQL",
+        "Auckland performance",
+        "Aggregate Auckland money and orders.",
+        "SELECT SUM(net_sales_cents) AS net_sales_cents, SUM(profit_cents) AS profit_cents, COUNT(DISTINCT CASE WHEN event_type='Sale' THEN order_id END) AS purchase_orders FROM fact_sales WHERE region_key=2;",
+        "1077531450; 372310710; 39528",
+        "sql/tsql/04_analysis.sql",
+        "AUTOMATED: DuckDB and native SQL Server procedure"
+      ],
+      [
+        "SQL03",
+        "SQL",
+        "Segment population",
+        "Show all segment counts, including Inactive.",
+        "SELECT segment, COUNT(*) AS customers FROM rfm_customer GROUP BY segment ORDER BY segment;",
+        "At risk=981; Champions=437; Developing=8028; Inactive=9727; Loyal=113; Recent=714",
+        "sql/tsql/04_analysis.sql",
+        "AUTOMATED: DuckDB; SQL Server RFM row comparison"
+      ],
+      [
+        "SQL04",
+        "SQL",
+        "Return integrity",
+        "Find missing original sales or incomplete money reversals.",
+        "SELECT COUNT(*) AS failures FROM fact_sales r LEFT JOIN fact_sales s ON r.original_line_id=s.line_id AND s.event_type='Sale' WHERE r.event_type='Return' AND (s.line_id IS NULL OR r.net_sales_cents<>-s.net_sales_cents OR r.gst_cents<>-s.gst_cents);",
+        "failures=0",
+        "sql/tsql/05_data_quality.sql",
+        "AUTOMATED: DuckDB and SQL Server DQ"
+      ],
+      [
+        "PY01",
+        "Python/pandas",
+        "Fact grain",
+        "Load the CSV and count event types.",
+        "import pandas as pd\nf = pd.read_csv('data/processed/fact_sales.csv')\nprint(f.groupby('event_type').size().to_dict())",
+        "{'Return': 8171, 'Sale': 186001}",
+        "src/cleaning.py",
+        "AUTOMATED: Python exercise verifier"
+      ],
+      [
+        "PY02",
+        "Python/pandas",
+        "Repeat customers",
+        "Count registered buyers with two or more purchases.",
+        "import pandas as pd\nf = pd.read_csv('data/processed/fact_sales.csv')\nn = f.loc[(f.event_type == 'Sale') & (f.customer_key > 0)].groupby('customer_key').order_id.nunique()\nprint(int((n >= 2).sum()), len(n))",
+        "12468 16207",
+        "src/analysis.py:kpis",
+        "AUTOMATED: Python exercise verifier"
+      ],
+      [
+        "PY03",
+        "Python/pandas",
+        "Financial YTD",
+        "Calculate the six-month event-period net sales in cents.",
+        "import pandas as pd\nf = pd.read_csv('data/processed/fact_sales.csv', parse_dates=['event_date'])\nprint(int(f.loc[f.event_date.between('2026-04-01', '2026-09-30'), 'net_sales_cents'].sum()))",
+        "369295424",
+        "src/analysis.py:calculate_scopes",
+        "AUTOMATED: Python exercise verifier"
+      ],
+      [
+        "PY04",
+        "Python/pandas",
+        "Margin",
+        "Calculate aggregate margin, not an average of rows.",
+        "import pandas as pd\nf = pd.read_csv('data/processed/fact_sales.csv')\nprint(round(100 * f.profit_cents.sum() / f.net_sales_cents.sum(), 6))",
+        "34.459650",
+        "src/analysis.py:kpis",
+        "AUTOMATED: Python exercise verifier"
+      ],
+      [
+        "DAX01",
+        "DAX",
+        "Sales measure",
+        "Create a measure and inspect a card with all slicers cleared.",
+        "Net Sales = SUM(FactSales[net_sales_cents]) / 100",
+        "NZ$27,248,221.10",
+        "powerbi/measures.dax",
+        "USER-VERIFIED — pending native DAX execution"
+      ],
+      [
+        "DAX02",
+        "DAX",
+        "Margin measure",
+        "Create aggregate margin using existing measures.",
+        "Gross Margin = DIVIDE([Gross Profit], [Net Sales])",
+        "34.46% all data; 34.55% Auckland",
+        "powerbi/measures.dax",
+        "USER-VERIFIED — pending native DAX execution"
+      ],
+      [
+        "DAX03",
+        "DAX",
+        "Prior year",
+        "Filter 01/04/2026–30/09/2026 and return matching prior sales.",
+        "Net Sales PY = CALCULATE([Net Sales], DATEADD(DimDate[date], -1, YEAR))",
+        "NZ$3,599,759.05; YoY Growth=2.59%",
+        "powerbi/measures.dax",
+        "USER-VERIFIED — pending native DAX execution"
+      ],
+      [
+        "DAX04",
+        "DAX",
+        "Repeat rate",
+        "Count repeat registered buyers in current context.",
+        "Repeat Customers = COUNTROWS(FILTER(VALUES(DimCustomer[customer_key]), DimCustomer[customer_key] > 0 && [Purchase Orders] >= 2))\nRepeat Purchase Rate = DIVIDE([Repeat Customers], [Active Customers])",
+        "All data: 12468 repeat / 16207 active = 76.93%",
+        "powerbi/measures.dax",
+        "USER-VERIFIED — pending native DAX execution"
+      ]
+    ],
+    "Case_Scenarios": [
+      [
+        "ID",
+        "Scenario",
+        "Prompt",
+        "Structured answer",
+        "Success criterion / caution",
+        "Repo Reference"
+      ],
+      [
+        "C01",
+        "Auckland manager challenges sales",
+        "Their Excel total differs from NZ$10,775,314.50.",
+        "Clarify period, GST, channel, discount and return definitions. Reconcile ten complete orders, then aggregate differences by month. Check that their view is Auckland and uses event dates. Agree a metric contract and rerun both outputs.",
+        "Match exact cents, not approximate chart labels; preserve an audit trail.",
+        "reports/expected_values.csv; docs/METHODOLOGY.md"
+      ],
+      [
+        "C02",
+        "Discount pressure",
+        "Commercial lead wants to discount Electronics to grow revenue.",
+        "Start from its 21.73% simulated margin and verify costs/mix. Specify contribution margin and conversion guardrails. Propose a randomised or carefully phased test with permissioned measurement; do not assume revenue growth produces profit growth.",
+        "Predeclare decision thresholds using real economics; no invented uplift.",
+        "reports/category_performance.csv"
+      ],
+      [
+        "C03",
+        "Retention targeting",
+        "CRM asks to email all 981 At risk customers immediately.",
+        "This is synthetic, with no real consent/contact records. Explain the rule and fixed cutoff. For real data verify eligibility, contact permissions, timing and human review; randomise a holdout and track incremental gross profit and complaints.",
+        "Segment membership is not consent or a probability of churn.",
+        "docs/ETHICS_PRIVACY.md; src/analysis.py"
+      ],
+      [
+        "C04",
+        "Sensitive report sharing",
+        "A regional manager requests a whole-company export.",
+        "Clarify business authority. Test role membership and export scope in a private workspace with Viewer permissions. Unknown users must fail closed. Do not use slicers as security; administrators/editors have broader privileges.",
+        "No actual sharing or identity assignment was done; use USER_VERIFICATION checklist.",
+        "powerbi/BUILD_GUIDE.md"
+      ],
+      [
+        "C05",
+        "Unexpected source revision",
+        "The pinned Stats NZ archive hash changes.",
+        "Stop the download path, preserve the old version, inspect release notes/schema/series, record new hashes and document revisions. Regenerate and compare all KPI controls and update baseline study assets if accepted.",
+        "No silent overwrite of historical evidence; offline frozen baseline remains available.",
+        "src/ingestion.py; config/sources.json"
+      ],
+      [
+        "C06",
+        "Interview take-home",
+        "You have 90 minutes to present a retail analysis.",
+        "Spend 15 minutes on definitions/source profiling, 25 on core SQL and quality checks, 20 on one readable view, 15 on an evidence-led story and 15 on reproducibility/limitations. Use three controls: total sales, order count, return integrity. State what you did not test.",
+        "Prioritise defensible conclusions and a working handover over decorative breadth.",
+        "README.md; docs/VERIFICATION.md"
+      ]
+    ],
+    "STAR_Stories": [
+      [
+        "ID",
+        "Competency",
+        "Situation",
+        "Task",
+        "Action",
+        "Result",
+        "Honesty note",
+        "Repo Reference"
+      ],
+      [
+        "STAR01",
+        "Source quality",
+        "Portfolio source parsing could collapse October .10 to .1.",
+        "Preserve the monthly source contract and prevent silent seasonal distortion.",
+        "Use text periods at archive read, validate distinct month coverage, freeze extract hashes and add an October regression check.",
+        "42 unique monthly periods per sector preserved; source hashes and tests make the correction reviewable.",
+        "Use only after personally examining/running this fix; this is not an employer incident.",
+        "src/ingestion.py; tests/test_data.py"
+      ],
+      [
+        "STAR02",
+        "Independent verification",
+        "A chart and one grand total could conceal offsetting financial errors.",
+        "Demonstrate an exact and explainable transaction ledger.",
+        "Calculate money independently in pandas and SQL; compare seven columns row by row, all RFM records and five KPI scopes. Execute native SQL Server separately.",
+        "194172 event rows and 20000 RFM records matched; five SQL data-quality checks returned zero failures.",
+        "State the AI-assisted build and your own verified contribution; no commercial savings were measured.",
+        "src/warehouse.py; reports/sqlserver_verification.json"
+      ],
+      [
+        "STAR03",
+        "Honest handover",
+        "Power BI native interaction and Service checks were not executed.",
+        "Deliver something concrete and reviewable without claiming unobserved success.",
+        "Provide PBIP/M/DAX sources, static schema checks, exact expected controls and a USER-VERIFIED pending checklist with version/date/result fields.",
+        "The reviewer can distinguish executed SQL/data evidence from pending native checks and reproduce each acceptance step.",
+        "Do not invent a stakeholder meeting, team conflict or successful production release.",
+        "powerbi/BUILD_GUIDE.md; docs/VERIFICATION.md"
+      ]
+    ],
+    "Sources": [
+      [
+        "ID",
+        "Source",
+        "URL",
+        "Use / limits",
+        "Checked"
+      ],
+      [
+        "S01",
+        "Stats NZ RTS September 2026 quarter",
+        "https://www.stats.govt.nz/information-releases/retail-trade-survey-september-2026-quarter/",
+        "Quarterly aggregate benchmark; downloaded 29/11/2026; archive 210,238 bytes, 28,885 rows.",
+        "29/11/2026"
+      ],
+      [
+        "S02",
+        "Stats NZ ECT October 2026",
+        "https://www.stats.govt.nz/information-releases/electronic-card-transactions-october-2026/",
+        "Monthly aggregate benchmark; downloaded 29/11/2026; archive 158,527 bytes, 22,628 rows. Project truncates to September for aligned coverage.",
+        "29/11/2026"
+      ],
+      [
+        "S03",
+        "Stats NZ copyright",
+        "https://www.stats.govt.nz/about-us/copyright/",
+        "CC BY 4.0 attribution and non-endorsement; source changes documented.",
+        "29/11/2026"
+      ],
+      [
+        "S04",
+        "ECT methodology",
+        "https://datainfoplus.stats.govt.nz/item/nz.govt.stats/3d0dfc89-6bf5-4677-8cef-3befc36f5b90",
+        "GST-inclusive card coverage; comparability and classification caveats.",
+        "29/11/2026"
+      ],
+      [
+        "S05",
+        "Retail Trade methodology",
+        "https://datainfoplus.stats.govt.nz/item/nz.govt.stats/9a86b0b0-0e46-4d96-aa87-8c093bbddeec",
+        "Retail trade coverage and GST-exclusive aggregate definitions.",
+        "29/11/2026"
+      ],
+      [
+        "S06",
+        "Foodstuffs Customer Data & Reporting Analyst, Auckland",
+        "https://nz.linkedin.com/jobs/view/customer-data-reporting-analyst-at-foodstuffs-north-island-limited-4494976787",
+        "SQL, Tableau, loyalty/segments; 1–3 years. Portfolio segmentation transfers; Power BI is not claimed to satisfy Tableau experience.",
+        "29/11/2026"
+      ],
+      [
+        "S07",
+        "Intellihub Reporting & Data Analyst, Auckland",
+        "https://nz.linkedin.com/jobs/view/reporting-and-data-analyst-at-intellihub-group-4491353735",
+        "Power BI, DAX/M, SQL, Python/R and stakeholder reporting; project maps closely.",
+        "29/11/2026"
+      ],
+      [
+        "S08",
+        "DB Breweries analyst, Auckland",
+        "https://nz.seek.com/job/95445697?origin=cardTitle&ref=search-standalone&type=standard",
+        "SQL and Power BI commercial analytics; listing availability can change.",
+        "29/11/2026"
+      ],
+      [
+        "S09",
+        "Woolworths Senior CX analyst, Auckland",
+        "https://www.trademe.co.nz/a/jobs/it/business-systems-analysts/auckland/manukau-city/full-time/listing/6227194823",
+        "Senior comparator with customer insight/NLP expectations; NLP is outside Project 1.",
+        "29/11/2026"
+      ],
+      [
+        "S10",
+        "Napier Insights Analyst",
+        "https://careers.napier.govt.nz/jobs/8676655-insights-analyst-fixed-term",
+        "Public-sector comparator: SQL, DAX, modelling, requirements and quality; not an Auckland vacancy.",
+        "29/11/2026"
+      ],
+      [
+        "S11",
+        "MBIE application information",
+        "https://jobs.mbie.govt.nz/content/Application-Information/",
+        "Competency panels, STAR, possible exercises/presentations and reference checks. This is one employer's process, not every NZ employer.",
+        "30/11/2026"
+      ],
+      [
+        "S12",
+        "Hays: interview assessment options",
+        "https://www.hays.net.nz/blog/insights/5-interview-questions-to-secure-top-talent",
+        "Technical tests, advance tasks, timed exercises, virtual presentations and panels are possible formats.",
+        "30/11/2026"
+      ],
+      [
+        "S13",
+        "Careers NZ behavioural interviews",
+        "https://www.careers.govt.nz/assets/Uploads/behavioural-interviews.pdf",
+        "Structured behavioural preparation and concrete examples.",
+        "29/11/2026"
+      ],
+      [
+        "S14",
+        "Hays NZ data analyst roles",
+        "https://www.hays.net.nz/it/data-analyst-jobs",
+        "General role context; not a census or promise of interview questions.",
+        "29/11/2026"
+      ],
+      [
+        "S15",
+        "Careers NZ Job Hunters Workbook",
+        "https://www.careers.govt.nz/assets/EBooks/Job-Hunters-Workbook-edition-3.pdf",
+        "Application and interview preparation; use alongside current employer instructions.",
+        "29/11/2026"
+      ],
+      [
+        "S16",
+        "NZ public holidays",
+        "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
+        "National and anniversary-day conventions; verify a store's actual observed locality.",
+        "29/11/2026"
+      ],
+      [
+        "S17",
+        "Privacy Commissioner: IPP3A",
+        "https://www.privacy.org.nz/resources-and-learning/a-z-topics/ipp3a/",
+        "Indirect-collection notification requirements effective 01/05/2026, subject to exceptions.",
+        "30/11/2026"
+      ],
+      [
+        "S18",
+        "Privacy principles",
+        "https://www.privacy.org.nz/privacy-principles/",
+        "Real-data design obligations; this synthetic demo is not a compliance certification.",
+        "30/11/2026"
+      ],
+      [
+        "S19",
+        "Te Mana Raraunga principles",
+        "https://www.temanararaunga.maori.nz/s/TMR-Maori-Data-Sovereignty-Principles-Oct-2018.pdf",
+        "Māori authority, relationships, stewardship and benefit; no endorsement inferred.",
+        "29/11/2026"
+      ],
+      [
+        "S20",
+        "Algorithm Charter",
+        "https://www.data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter",
+        "Government initiative; useful responsible-design prompts, not claimed mandatory for this retailer.",
+        "29/11/2026"
+      ],
+      [
+        "S21",
+        "Power BI projects",
+        "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview",
+        "PBIP source format and Desktop project workflow.",
+        "30/11/2026"
+      ],
+      [
+        "S22",
+        "Power BI report folder",
+        "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report",
+        "PBIR definition and file layout.",
+        "30/11/2026"
+      ],
+      [
+        "S23",
+        "Power BI semantic model folder",
+        "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset",
+        "Supported text semantic model definitions, including BIM.",
+        "29/11/2026"
+      ],
+      [
+        "S24",
+        "TMSL model object",
+        "https://learn.microsoft.com/en-us/analysis-services/tmsl/model-object-tmsl?view=sql-analysis-services-2025",
+        "Tabular model object schema.",
+        "29/11/2026"
+      ],
+      [
+        "S25",
+        "TMSL partition object",
+        "https://learn.microsoft.com/en-us/analysis-services/tmsl/partitions-object-tmsl?view=sql-analysis-services-2025",
+        "M-based import partitions.",
+        "29/11/2026"
+      ],
+      [
+        "S26",
+        "Fabric JSON schemas",
+        "https://github.com/microsoft/json-schemas",
+        "Official public schema validation provenance; see cached schemas and retained licence.",
+        "30/11/2026"
+      ],
+      [
+        "S27",
+        "Freightways Auckland analyst comparator",
+        "https://nz.indeed.com/viewjob?jk=c99716a09feee0cc",
+        "SQL, Power BI and Fabric demand signal; Fabric remains deferred to Project 5.",
+        "29/11/2026"
+      ]
+    ]
+  }
+}

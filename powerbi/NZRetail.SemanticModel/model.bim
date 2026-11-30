@@ -1,0 +1,1212 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DimRegion\",\"DimStore\",\"DimCustomer\",\"DimProduct\",\"DimChannel\",\"DimDate\",\"SecurityUserRegion\",\"FactSales\",\"RFMSnapshot\",\"_Measures\",\"DataFolder\",\"DataBackend\",\"SqlServer\",\"SqlDatabase\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-NZ",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:/NZPortfolio/nz-retail-customer-analytics/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "f8d81e1a-ebf1-414e-b295-5bf57494fd98"
+      },
+      {
+        "name": "DataBackend",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"CSV\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "e2a0f184-7c80-427b-ba5c-bb4a53cb3574"
+      },
+      {
+        "name": "SqlServer",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\".\\SQLEXPRESS\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "4e983e9e-4ba2-4303-aa04-96877b426f4e"
+      },
+      {
+        "name": "SqlDatabase",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"NZRetailPortfolioP1\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "0cb4e907-6f01-4214-8b3b-1c0dac40e4f4"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "dc3959cd-ae98-591e-a670-630f302fef4d",
+        "fromColumn": "date_key",
+        "fromTable": "FactSales",
+        "toColumn": "date_key",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "9af8654e-8443-5912-bd3a-6a4b2bb9ab84",
+        "fromColumn": "region_key",
+        "fromTable": "FactSales",
+        "toColumn": "region_key",
+        "toTable": "DimRegion"
+      },
+      {
+        "name": "38995748-f558-58f8-ba5f-97227be0f42e",
+        "fromColumn": "store_key",
+        "fromTable": "FactSales",
+        "toColumn": "store_key",
+        "toTable": "DimStore"
+      },
+      {
+        "name": "665b3112-0829-57a1-9274-e20660367865",
+        "fromColumn": "customer_key",
+        "fromTable": "FactSales",
+        "toColumn": "customer_key",
+        "toTable": "DimCustomer"
+      },
+      {
+        "name": "bc914575-3c31-5c93-882b-234ec871519c",
+        "fromColumn": "product_key",
+        "fromTable": "FactSales",
+        "toColumn": "product_key",
+        "toTable": "DimProduct"
+      },
+      {
+        "name": "5c1ed6e7-4906-5640-a9fa-c2343283ba3f",
+        "fromColumn": "channel_key",
+        "fromTable": "FactSales",
+        "toColumn": "channel_key",
+        "toTable": "DimChannel"
+      },
+      {
+        "name": "221dedee-4018-5d15-835c-543a87f82049",
+        "fromColumn": "customer_key",
+        "fromTable": "RFMSnapshot",
+        "toColumn": "customer_key",
+        "toTable": "DimCustomer"
+      },
+      {
+        "name": "51bc6242-ad5f-5403-954c-78d92aa4b124",
+        "fromColumn": "region_key",
+        "fromTable": "RFMSnapshot",
+        "toColumn": "region_key",
+        "toTable": "DimRegion"
+      }
+    ],
+    "roles": [
+      {
+        "name": "RegionalManager",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "3612bf11a64e4853af5e9c4693043cf3"
+          }
+        ],
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "DimRegion",
+            "filterExpression": "DimRegion[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), \"AllowedRegion\", SecurityUserRegion[region_key])"
+          },
+          {
+            "name": "DimStore",
+            "filterExpression": "DimStore[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), \"AllowedRegion\", SecurityUserRegion[region_key])"
+          },
+          {
+            "name": "DimCustomer",
+            "filterExpression": "DimCustomer[customer_key] = 0 || DimCustomer[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), \"AllowedRegion\", SecurityUserRegion[region_key])"
+          },
+          {
+            "name": "SecurityUserRegion",
+            "filterExpression": "LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())"
+          }
+        ]
+      }
+    ],
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "DimRegion",
+        "columns": [
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "b29c90e2-4ff2-4dcb-b56c-8850c76ad89f",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "lineageTag": "c43bb833-aeaa-4783-8417-6ecbd3eab2c7",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "benchmark_share",
+            "dataType": "double",
+            "lineageTag": "d8117ac9-8613-42ce-8e99-6397212152d7",
+            "sourceColumn": "benchmark_share",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holiday_subdivision",
+            "dataType": "string",
+            "lineageTag": "ee24ffdb-e5f0-4c6e-9a11-21ecb6d32cae",
+            "sourceColumn": "holiday_subdivision",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "8d67438a-1596-43e4-ad39-9dc1f8567144",
+        "partitions": [
+          {
+            "name": "DimRegion",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_region.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_region\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"region_key\", Int64.Type}, {\"region_name\", type text}, {\"benchmark_share\", type number}, {\"holiday_subdivision\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStore",
+        "columns": [
+          {
+            "name": "store_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "2e0ff34d-a49c-4b71-b64f-1678cc63442e",
+            "sourceColumn": "store_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "27d9ae49-4be6-437f-8d16-bf67ee99fd8c",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_name",
+            "dataType": "string",
+            "lineageTag": "988ad19b-65ba-4373-9a43-662710e6e308",
+            "sourceColumn": "store_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "town",
+            "dataType": "string",
+            "lineageTag": "d81b30cc-2d7b-4f79-a3c1-9107da4f88a2",
+            "sourceColumn": "town",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holiday_subdivision",
+            "dataType": "string",
+            "lineageTag": "2db23e12-63a7-4e15-8c1d-00de15e936e6",
+            "sourceColumn": "holiday_subdivision",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d49ac0f8-9585-402e-b69b-6d6a7d63fb01",
+        "partitions": [
+          {
+            "name": "DimStore",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_store.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_store\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"store_key\", Int64.Type}, {\"region_key\", Int64.Type}, {\"store_name\", type text}, {\"town\", type text}, {\"holiday_subdivision\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a5d253ea-11a0-4887-a4d4-cf2cd717d7ca",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "3f0b497b-371d-4923-bd81-53aa64c15dc5",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_label",
+            "dataType": "string",
+            "lineageTag": "f312a22e-f1c8-4ef6-ab73-a12bc9319755",
+            "sourceColumn": "customer_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_registered",
+            "dataType": "int64",
+            "lineageTag": "6dd6cfe6-0776-422a-9c8f-548f1747b1a6",
+            "sourceColumn": "is_registered",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "dd6d07b0-af53-4b6f-92c8-a94c69652a33",
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_customer.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_customer\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"customer_key\", Int64.Type}, {\"region_key\", Int64.Type}, {\"customer_label\", type text}, {\"is_registered\", Int64.Type}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "4ad1499d-5ef3-49cd-8bb1-f5b4f87cd9dd",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "lineageTag": "db6d7bcc-64ba-4ff3-bd62-c275e1e813e1",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "list_price_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "59cd5b94-0df9-4005-af23-822656be1bce",
+            "sourceColumn": "list_price_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "standard_cost_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "e3830616-059b-4a89-9599-19ec53d7412f",
+            "sourceColumn": "standard_cost_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "lineageTag": "a3965041-e46c-4ca3-b098-e003d596b3ea",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9ae6d95c-32a4-4f7e-825f-42d5c716fefe",
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_product.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_product\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"product_key\", Int64.Type}, {\"category\", type text}, {\"list_price_cents\", Int64.Type}, {\"standard_cost_cents\", Int64.Type}, {\"product_name\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimChannel",
+        "columns": [
+          {
+            "name": "channel_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "616c7bc2-fefd-45da-9c09-c08d65e1354b",
+            "sourceColumn": "channel_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel_name",
+            "dataType": "string",
+            "lineageTag": "cc3a3752-2947-4b3b-babf-e885e13939e1",
+            "sourceColumn": "channel_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "15782908-0cea-4307-bcf7-6fb456750afa",
+        "partitions": [
+          {
+            "name": "DimChannel",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_channel.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_channel\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"channel_key\", Int64.Type}, {\"channel_name\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "isKey": true,
+            "lineageTag": "4042a0e2-c5ae-45c6-bf4d-969d642151e0",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "469bc7fd-ed8a-466b-9072-a3e13f34b91d",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "lineageTag": "2dc12344-28bd-4ef7-bab0-9b6bffe1bc8c",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "lineageTag": "a2268e65-a6e2-40e9-b899-5c4a4b2e8647",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "03aae595-2e85-4d47-bba0-6f5806ce7a9f",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "lineageTag": "85112a74-8ea4-4a9a-ae8f-a38c80a08f29",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_year",
+            "dataType": "int64",
+            "lineageTag": "718a1e0d-3918-4e18-aae5-ceec1f90a090",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fiscal_month",
+            "dataType": "int64",
+            "lineageTag": "ca82095f-e1f4-42d8-8e88-b7336600912e",
+            "sourceColumn": "fiscal_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday_number",
+            "dataType": "int64",
+            "lineageTag": "eab87627-e9c4-48d3-a61c-b7eca1430761",
+            "sourceColumn": "weekday_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "lineageTag": "6ac4ea6e-d4eb-4975-974f-be25fc6f968c",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "national_holiday",
+            "dataType": "string",
+            "lineageTag": "536c1946-a3dd-4074-b94b-729277619c77",
+            "sourceColumn": "national_holiday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_national_holiday",
+            "dataType": "int64",
+            "lineageTag": "1fe9ca13-4898-45d3-b22b-badfa710798d",
+            "sourceColumn": "is_national_holiday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_observed_data",
+            "dataType": "int64",
+            "lineageTag": "8d018a17-b786-445b-941f-70ae4b058db5",
+            "sourceColumn": "is_observed_data",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Financial calendar",
+            "levels": [
+              {
+                "name": "Financial year",
+                "column": "fiscal_year",
+                "lineageTag": "f571c186-9d42-4919-9af8-861e714eace2",
+                "ordinal": 0
+              },
+              {
+                "name": "Month",
+                "column": "year_month",
+                "lineageTag": "0da54081-d431-41f0-96e6-d8cadeaeb16e",
+                "ordinal": 1
+              },
+              {
+                "name": "Date",
+                "column": "date",
+                "lineageTag": "73a1c8c8-1bde-40b5-bf4e-f2cdb20e8f0b",
+                "ordinal": 2
+              }
+            ],
+            "lineageTag": "c30fd468-84ba-4d4f-a46b-7fdfa91c13c5"
+          }
+        ],
+        "lineageTag": "148e376e-df24-4bd1-b1fc-59849930cf65",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/dim_date.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_date\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"date\", type date}, {\"date_key\", Int64.Type}, {\"year\", Int64.Type}, {\"month_number\", Int64.Type}, {\"month_start\", type date}, {\"year_month\", type text}, {\"fiscal_year\", Int64.Type}, {\"fiscal_month\", Int64.Type}, {\"weekday_number\", Int64.Type}, {\"is_weekend\", Int64.Type}, {\"national_holiday\", type text}, {\"is_national_holiday\", Int64.Type}, {\"is_observed_data\", Int64.Type}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "SecurityUserRegion",
+        "columns": [
+          {
+            "name": "user_upn",
+            "dataType": "string",
+            "lineageTag": "c15db5d6-fc69-448a-911e-e7c84745c13d",
+            "sourceColumn": "user_upn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a3577c48-22da-4161-ae2a-727ba859817d",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "868ca4cc-5b15-44b7-9db9-492819d01cd3",
+        "partitions": [
+          {
+            "name": "SecurityUserRegion",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/security_user_region.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"security_user_region\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"user_upn\", type text}, {\"region_key\", Int64.Type}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "line_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "5b337767-f25d-4822-bfc9-12bcb6b44af6",
+            "sourceColumn": "line_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "original_line_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "f46e772f-8050-4dc8-8b45-349909efe361",
+            "sourceColumn": "original_line_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_id",
+            "dataType": "int64",
+            "lineageTag": "76e28569-6236-46cf-ba59-18df50ccd6fc",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "b1733781-d5ae-48b4-bea0-cd58a4ca1ab6",
+            "sourceColumn": "event_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_type",
+            "dataType": "string",
+            "lineageTag": "91742a66-2dd6-47ea-92ba-2ac98abc14d6",
+            "sourceColumn": "event_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a32966e9-fb0a-4cbf-b3c6-fe41110d6f3f",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "fa27b163-2925-47ad-8d5b-8992eabfc1dc",
+            "sourceColumn": "store_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "5d1de264-7448-4f9c-b9b1-25f510f805ae",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a5ebda70-ac21-4608-82cb-cf6852766645",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "7731f61c-dcc9-4812-afad-0eeee10d025f",
+            "sourceColumn": "channel_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "lineageTag": "bec57911-cd6b-4ad3-9f19-2d22c445a1d7",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_price_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "5f96bdd7-3ec6-4277-89f7-7a671cee991b",
+            "sourceColumn": "unit_price_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "ec9900a0-f1ac-4fa4-bdca-404f401c0e26",
+            "sourceColumn": "unit_cost_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount_pct",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "99d4af57-a6a4-4fc1-9a16-0e96699994cd",
+            "sourceColumn": "discount_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "f0e5564e-f48a-4145-960a-0ba6a260cbe8",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_sales_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "0e960a72-8a16-4fd6-8e6a-03f35e017d12",
+            "sourceColumn": "gross_sales_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "975d052e-4e67-4de5-8bc8-739477d7da0e",
+            "sourceColumn": "discount_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_sales_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "139b4084-b541-4e31-b6c7-732c6fe34560",
+            "sourceColumn": "net_sales_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gst_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "74b43e43-53a5-4bae-8fdc-9cf5e6b57ebd",
+            "sourceColumn": "gst_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales_incl_gst_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "7742b120-7f42-43bf-ba18-2ef3873c6968",
+            "sourceColumn": "sales_incl_gst_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cost_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "ec8f2faf-4685-4e8a-b305-1337b167620f",
+            "sourceColumn": "cost_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "profit_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "f7582b00-3e94-415b-a375-70861e642096",
+            "sourceColumn": "profit_cents",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "81f991d4-f4df-4f00-b79c-5a2e2a3247c7",
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/fact_sales.csv\"), [Delimiter=\",\", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_sales\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"line_id\", Int64.Type}, {\"original_line_id\", Int64.Type}, {\"order_id\", Int64.Type}, {\"event_date\", type date}, {\"event_type\", type text}, {\"region_key\", Int64.Type}, {\"store_key\", Int64.Type}, {\"customer_key\", Int64.Type}, {\"product_key\", Int64.Type}, {\"channel_key\", Int64.Type}, {\"quantity\", Int64.Type}, {\"unit_price_cents\", Int64.Type}, {\"unit_cost_cents\", Int64.Type}, {\"discount_pct\", Int64.Type}, {\"date_key\", Int64.Type}, {\"gross_sales_cents\", Int64.Type}, {\"discount_cents\", Int64.Type}, {\"net_sales_cents\", Int64.Type}, {\"gst_cents\", Int64.Type}, {\"sales_incl_gst_cents\", Int64.Type}, {\"cost_cents\", Int64.Type}, {\"profit_cents\", Int64.Type}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "RFMSnapshot",
+        "columns": [
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "410f8b12-ab33-4f2e-b4e2-182625115456",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "bb099b6d-1932-496f-82ec-a313e04bc8d7",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "as_of_date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "b3484ae8-9dde-4b27-82f8-cca4ef557f96",
+            "sourceColumn": "as_of_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recency_days",
+            "dataType": "int64",
+            "lineageTag": "c31d6ca3-cd2b-4633-85c2-1cb910347e84",
+            "sourceColumn": "recency_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "frequency_orders",
+            "dataType": "int64",
+            "lineageTag": "88915be8-a56c-4a68-be68-4ba71e4e6181",
+            "sourceColumn": "frequency_orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monetary_cents",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "08d16dbe-bf31-4893-a65f-07f89ae65bd7",
+            "sourceColumn": "monetary_cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "r_score",
+            "dataType": "int64",
+            "lineageTag": "bba0b70a-ed91-4553-9d47-03d0d9206ac4",
+            "sourceColumn": "r_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f_score",
+            "dataType": "int64",
+            "lineageTag": "ca4e34ff-466a-4bd8-b75e-9709fc081003",
+            "sourceColumn": "f_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "m_score",
+            "dataType": "int64",
+            "lineageTag": "9b6453bc-14c7-44fc-ac37-0c9cdaaa1894",
+            "sourceColumn": "m_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "lineageTag": "6b8b01c1-91e2-4b96-ae0d-14815b7b6f31",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "e947569a-bbfd-4936-8ec2-61a726762518",
+        "partitions": [
+          {
+            "name": "RFMSnapshot",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    CsvSource = () => Csv.Document(File.Contents(DataFolder & \"/rfm_customer.csv\"), [Delimiter=\",\", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Source = if DataBackend = \"SQLServer\" then",
+                "        Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"rfm_customer\"]}[Data]",
+                "        else Table.PromoteHeaders(CsvSource(), [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"customer_key\", Int64.Type}, {\"region_key\", Int64.Type}, {\"as_of_date\", type date}, {\"recency_days\", Int64.Type}, {\"frequency_orders\", Int64.Type}, {\"monetary_cents\", Int64.Type}, {\"r_score\", Int64.Type}, {\"f_score\", Int64.Type}, {\"m_score\", Int64.Type}, {\"segment\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "measure_anchor",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "214400b9-8b74-408b-a7f1-a2a759bb759c",
+            "sourceColumn": "measure_anchor"
+          }
+        ],
+        "lineageTag": "ff734a7c-225f-433f-9768-704098fb57bf",
+        "measures": [
+          {
+            "name": "Net Sales",
+            "description": "Sales after discounts and event-date returns, excluding GST. Integer cents are divided only at presentation.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "SUM(FactSales[net_sales_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "3b98e59e-a247-4cdd-927d-75ad876f88f6"
+          },
+          {
+            "name": "Gross Profit",
+            "description": "Net sales less recognised cost of goods. Returns reverse their original cost.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "SUM(FactSales[profit_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "6c0f9eef-d75a-4860-a2bf-6dcdd43d6c3f"
+          },
+          {
+            "name": "Cost of Goods",
+            "description": "Signed cost of goods in the selected event period.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "SUM(FactSales[cost_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "bd68e7df-3d85-4f06-9339-65c631efab82"
+          },
+          {
+            "name": "GST",
+            "description": "GST calculated per line at 15%, rounded half away from zero.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "SUM(FactSales[gst_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "497b7494-613e-44ef-8598-a26f78aea0b8"
+          },
+          {
+            "name": "Sales Including GST",
+            "description": "Net sales plus GST. Appropriate GST basis for card-spending comparisons, subject to coverage differences.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "SUM(FactSales[sales_incl_gst_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "fac31740-aa13-42b2-8b4a-376106d9fdf0"
+          },
+          {
+            "name": "Gross Margin",
+            "description": "Ratio of aggregate profit to aggregate sales; never an average of row margins.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "DIVIDE([Gross Profit], [Net Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "0b1d51ae-3c7d-49a9-883b-ffc0a4bcc680"
+          },
+          {
+            "name": "Purchase Orders",
+            "description": "Distinct purchase orders. Multiple lines and later returns do not create extra orders.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[order_id]), FactSales[event_type] = \"Sale\"), 0)",
+            "formatString": "#,0",
+            "lineageTag": "f8a0855d-980a-458e-9be0-5fe726cdb246"
+          },
+          {
+            "name": "Average Order Value",
+            "description": "Event-period net revenue divided by purchase orders posted in that period. Returns can relate to older orders.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "DIVIDE([Net Sales], [Purchase Orders])",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "4d693a8f-c13d-4d34-b8e2-f2623d5f28aa"
+          },
+          {
+            "name": "Active Customers",
+            "description": "Registered customers with a purchase in the current filter context; unidentified guests are excluded.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[customer_key]), FactSales[event_type] = \"Sale\", FactSales[customer_key] > 0), 0)",
+            "formatString": "#,0",
+            "lineageTag": "cd286946-30c4-415e-9153-0162b1a9fe5f"
+          },
+          {
+            "name": "Repeat Customers",
+            "description": "Registered customers with at least two purchase orders in the selected context.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "COUNTROWS(FILTER(VALUES(DimCustomer[customer_key]), DimCustomer[customer_key] > 0 && [Purchase Orders] >= 2))",
+            "formatString": "#,0",
+            "lineageTag": "da39f8d2-ed31-4479-9fc2-9a138ecd6189"
+          },
+          {
+            "name": "Repeat Purchase Rate",
+            "description": "Repeat customers divided by active registered customers for the same period and filters.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "DIVIDE([Repeat Customers], [Active Customers])",
+            "formatString": "0.00%",
+            "lineageTag": "54dfcbd2-ccc8-43be-b111-e66746054be2"
+          },
+          {
+            "name": "Sold Units",
+            "description": "Positive units sold on purchase lines.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = \"Sale\")",
+            "formatString": "#,0",
+            "lineageTag": "2f05356a-327d-445e-a90d-f997aad0e70c"
+          },
+          {
+            "name": "Returned Units",
+            "description": "Returns expressed as a positive count on the return event date.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "-CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = \"Return\")",
+            "formatString": "#,0",
+            "lineageTag": "b5fcd074-c68b-4216-a7a3-d0586616a724"
+          },
+          {
+            "name": "Return Unit Rate",
+            "description": "Period returned units divided by period sold units; this is not a purchase-cohort return probability.",
+            "displayFolder": "Commercial KPIs",
+            "expression": "DIVIDE([Returned Units], [Sold Units])",
+            "formatString": "0.00%",
+            "lineageTag": "67610e9e-972e-49ec-998a-68d2fca1bae5"
+          },
+          {
+            "name": "Net Sales PY",
+            "description": "Shift the selected date set back one year. Blank when no comparable history exists.",
+            "displayFolder": "Time intelligence",
+            "expression": "CALCULATE([Net Sales], DATEADD(DimDate[date], -1, YEAR))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "381df441-54b1-43a0-a84f-abfba64feb29"
+          },
+          {
+            "name": "YoY Growth",
+            "description": "Change from the same date selection one year earlier; a missing denominator remains blank.",
+            "displayFolder": "Time intelligence",
+            "expression": "DIVIDE([Net Sales] - [Net Sales PY], [Net Sales PY])",
+            "formatString": "0.00%",
+            "lineageTag": "ceed7279-3783-4d35-903c-78e2019cc558"
+          },
+          {
+            "name": "Fiscal YTD Net Sales",
+            "description": "Accumulate from 1 April to the selected cutoff, capped at the last observed data date.",
+            "displayFolder": "Time intelligence",
+            "expression": [
+              "VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))",
+              "VAR FYStart = DATE(YEAR(Cutoff) - IF(MONTH(Cutoff)<4,1,0),4,1)",
+              "RETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,Cutoff))"
+            ],
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "a1a0611a-ca3c-4d96-a850-36443bd134d0"
+          },
+          {
+            "name": "Prior Fiscal YTD Net Sales",
+            "description": "Use the same elapsed financial-year dates one year earlier.",
+            "displayFolder": "Time intelligence",
+            "expression": [
+              "VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))",
+              "VAR PriorCutoff = EDATE(Cutoff,-12)",
+              "VAR FYStart = DATE(YEAR(PriorCutoff) - IF(MONTH(PriorCutoff)<4,1,0),4,1)",
+              "RETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,PriorCutoff))"
+            ],
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "6d482163-e2eb-4971-aa79-84c22007698a"
+          },
+          {
+            "name": "Fiscal YTD YoY Growth",
+            "description": "Compare financial YTD with matching prior-year dates, never a full prior year.",
+            "displayFolder": "Time intelligence",
+            "expression": "DIVIDE([Fiscal YTD Net Sales]-[Prior Fiscal YTD Net Sales],[Prior Fiscal YTD Net Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "e5250e09-179b-4744-9c38-4ce5367a0a38"
+          },
+          {
+            "name": "Segment Customers",
+            "description": "Registered customers in the fixed 30/09/2026 RFM snapshot, respecting region/customer security.",
+            "displayFolder": "Customer snapshot",
+            "expression": "COUNTROWS(RFMSnapshot)",
+            "formatString": "#,0",
+            "lineageTag": "316bd3b2-23ff-4555-9fa6-2843f8365bfa"
+          },
+          {
+            "name": "Snapshot Monetary Value",
+            "description": "Net customer spending during the fixed 365-day RFM window. This measure does not respond to date, product or channel filters.",
+            "displayFolder": "Customer snapshot",
+            "expression": "SUM(RFMSnapshot[monetary_cents]) / 100",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "lineageTag": "b33caef1-78f2-41db-838f-211f7fb4ff42"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "expression": "#table(type table[measure_anchor=Int64.Type], {{0}})",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "MetricSelector",
+        "columns": [
+          {
+            "name": "Metric",
+            "dataType": "string",
+            "isNameInferred": false,
+            "lineageTag": "04789148-290b-481a-b7b4-3e3626f45d10",
+            "relatedColumnDetails": {
+              "groupByColumns": [
+                {
+                  "groupingColumn": "Metric Fields"
+                }
+              ]
+            },
+            "sortByColumn": "Metric Order",
+            "sourceColumn": "[Value1]",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Metric Fields",
+            "dataType": "string",
+            "extendedProperties": [
+              {
+                "name": "ParameterMetadata",
+                "type": "json",
+                "value": {
+                  "kind": 2,
+                  "version": 3
+                }
+              }
+            ],
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "72c5afb5-1fe7-423b-904d-04dc0127a496",
+            "sourceColumn": "[Value2]",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Metric Order",
+            "dataType": "int64",
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "31bc35d9-0aad-425c-b02c-85ce83abf9cd",
+            "sourceColumn": "[Value3]",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "4c3e17eb-2814-4172-97bc-b4205f287dd1",
+        "partitions": [
+          {
+            "name": "MetricSelector",
+            "mode": "import",
+            "source": {
+              "expression": "{ (\"Net sales\", NAMEOF('_Measures'[Net Sales]), 0), (\"Gross profit\", NAMEOF('_Measures'[Gross Profit]), 1), (\"Gross margin\", NAMEOF('_Measures'[Gross Margin]), 2) }",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

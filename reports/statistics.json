@@ -1,0 +1,10 @@
+{
+  "bootstrap_replicates": 500,
+  "ci_95_high_nzd": -1.3114396073217818,
+  "ci_95_low_nzd": -9.044882867023508,
+  "clusters": 33950,
+  "estimate_nzd": -5.199294693910133,
+  "limitation": "Synthetic observational data; customer-level resampling does not establish a causal channel effect.",
+  "seed": 20261129,
+  "statistic": "Online minus Store mean sale-order value, NZD, excluding returns"
+}

@@ -1,0 +1,33 @@
+name: Validate Project 1
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local-pipeline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install locked dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Lint
+        run: python -m ruff check .
+      - name: Rebuild offline pipeline and run tests
+        run: python run_pipeline.py
+      - name: Check interview solutions
+        run: python scripts/verify_exercises.py
+      - name: Save execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project1-verification
+          path: |
+            reports/verification.json
+            reports/exercise_verification.json
+            reports/metrics.json
+            logs/pipeline.log

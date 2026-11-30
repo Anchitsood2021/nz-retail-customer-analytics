@@ -1,0 +1,149 @@
+[
+  {
+    "description": "Sales after discounts and event-date returns, excluding GST. Integer cents are divided only at presentation.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "SUM(FactSales[net_sales_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Net Sales"
+  },
+  {
+    "description": "Net sales less recognised cost of goods. Returns reverse their original cost.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "SUM(FactSales[profit_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Gross Profit"
+  },
+  {
+    "description": "Signed cost of goods in the selected event period.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "SUM(FactSales[cost_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Cost of Goods"
+  },
+  {
+    "description": "GST calculated per line at 15%, rounded half away from zero.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "SUM(FactSales[gst_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "GST"
+  },
+  {
+    "description": "Net sales plus GST. Appropriate GST basis for card-spending comparisons, subject to coverage differences.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "SUM(FactSales[sales_incl_gst_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Sales Including GST"
+  },
+  {
+    "description": "Ratio of aggregate profit to aggregate sales; never an average of row margins.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "DIVIDE([Gross Profit], [Net Sales])",
+    "formatString": "0.00%",
+    "name": "Gross Margin"
+  },
+  {
+    "description": "Distinct purchase orders. Multiple lines and later returns do not create extra orders.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[order_id]), FactSales[event_type] = \"Sale\"), 0)",
+    "formatString": "#,0",
+    "name": "Purchase Orders"
+  },
+  {
+    "description": "Event-period net revenue divided by purchase orders posted in that period. Returns can relate to older orders.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "DIVIDE([Net Sales], [Purchase Orders])",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Average Order Value"
+  },
+  {
+    "description": "Registered customers with a purchase in the current filter context; unidentified guests are excluded.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[customer_key]), FactSales[event_type] = \"Sale\", FactSales[customer_key] > 0), 0)",
+    "formatString": "#,0",
+    "name": "Active Customers"
+  },
+  {
+    "description": "Registered customers with at least two purchase orders in the selected context.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "COUNTROWS(FILTER(VALUES(DimCustomer[customer_key]), DimCustomer[customer_key] > 0 && [Purchase Orders] >= 2))",
+    "formatString": "#,0",
+    "name": "Repeat Customers"
+  },
+  {
+    "description": "Repeat customers divided by active registered customers for the same period and filters.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "DIVIDE([Repeat Customers], [Active Customers])",
+    "formatString": "0.00%",
+    "name": "Repeat Purchase Rate"
+  },
+  {
+    "description": "Positive units sold on purchase lines.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = \"Sale\")",
+    "formatString": "#,0",
+    "name": "Sold Units"
+  },
+  {
+    "description": "Returns expressed as a positive count on the return event date.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "-CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = \"Return\")",
+    "formatString": "#,0",
+    "name": "Returned Units"
+  },
+  {
+    "description": "Period returned units divided by period sold units; this is not a purchase-cohort return probability.",
+    "displayFolder": "Commercial KPIs",
+    "expression": "DIVIDE([Returned Units], [Sold Units])",
+    "formatString": "0.00%",
+    "name": "Return Unit Rate"
+  },
+  {
+    "description": "Shift the selected date set back one year. Blank when no comparable history exists.",
+    "displayFolder": "Time intelligence",
+    "expression": "CALCULATE([Net Sales], DATEADD(DimDate[date], -1, YEAR))",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Net Sales PY"
+  },
+  {
+    "description": "Change from the same date selection one year earlier; a missing denominator remains blank.",
+    "displayFolder": "Time intelligence",
+    "expression": "DIVIDE([Net Sales] - [Net Sales PY], [Net Sales PY])",
+    "formatString": "0.00%",
+    "name": "YoY Growth"
+  },
+  {
+    "description": "Accumulate from 1 April to the selected cutoff, capped at the last observed data date.",
+    "displayFolder": "Time intelligence",
+    "expression": "VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))\nVAR FYStart = DATE(YEAR(Cutoff) - IF(MONTH(Cutoff)<4,1,0),4,1)\nRETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,Cutoff))",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Fiscal YTD Net Sales"
+  },
+  {
+    "description": "Use the same elapsed financial-year dates one year earlier.",
+    "displayFolder": "Time intelligence",
+    "expression": "VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))\nVAR PriorCutoff = EDATE(Cutoff,-12)\nVAR FYStart = DATE(YEAR(PriorCutoff) - IF(MONTH(PriorCutoff)<4,1,0),4,1)\nRETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,PriorCutoff))",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Prior Fiscal YTD Net Sales"
+  },
+  {
+    "description": "Compare financial YTD with matching prior-year dates, never a full prior year.",
+    "displayFolder": "Time intelligence",
+    "expression": "DIVIDE([Fiscal YTD Net Sales]-[Prior Fiscal YTD Net Sales],[Prior Fiscal YTD Net Sales])",
+    "formatString": "0.00%",
+    "name": "Fiscal YTD YoY Growth"
+  },
+  {
+    "description": "Registered customers in the fixed 30/09/2026 RFM snapshot, respecting region/customer security.",
+    "displayFolder": "Customer snapshot",
+    "expression": "COUNTROWS(RFMSnapshot)",
+    "formatString": "#,0",
+    "name": "Segment Customers"
+  },
+  {
+    "description": "Net customer spending during the fixed 365-day RFM window. This measure does not respond to date, product or channel filters.",
+    "displayFolder": "Customer snapshot",
+    "expression": "SUM(RFMSnapshot[monetary_cents]) / 100",
+    "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+    "name": "Snapshot Monetary Value"
+  }
+]

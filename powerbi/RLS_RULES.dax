@@ -1,0 +1,12 @@
+// RegionalManager role. Apply each expression to its named table in Manage roles.
+// Table: DimRegion
+DimRegion[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), "AllowedRegion", SecurityUserRegion[region_key])
+
+// Table: DimStore
+DimStore[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), "AllowedRegion", SecurityUserRegion[region_key])
+
+// Table: DimCustomer
+DimCustomer[customer_key] = 0 || DimCustomer[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion, LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())), "AllowedRegion", SecurityUserRegion[region_key])
+
+// Table: SecurityUserRegion
+LOWER(SecurityUserRegion[user_upn]) = LOWER(USERPRINCIPALNAME())

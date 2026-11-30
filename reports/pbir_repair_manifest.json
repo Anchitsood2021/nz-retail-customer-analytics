@@ -1,0 +1,22 @@
+{
+  "repaired_project": "C:/NZPortfolio/nz-retail-customer-analytics",
+  "open_after_closing_original": "C:/NZPortfolio/nz-retail-customer-analytics\\powerbi\\NZRetail.pbip",
+  "changed_files": [
+    "src/powerbi.py",
+    "src/pbir_validation.py",
+    "tests/test_powerbi.py",
+    "scripts/verify_delivery.py",
+    "powerbi/NZRetail.Report/definition/version.json",
+    "powerbi/NZRetail.SemanticModel/model.bim",
+    "powerbi/BUILD_GUIDE.md",
+    "powerbi/USER_VERIFICATION.csv",
+    "docs/PBIR_REPAIR.md",
+    "docs/CODE_WALKTHROUGH.md",
+    "docs/VERIFICATION.md",
+    "reports/pbir_repair_verification.json",
+    "reports/verification.json",
+    "reports/delivery_verification.json"
+  ],
+  "restored_from_backup": "All report definitions and visuals; original failed report remains untouched",
+  "native_check": "USER-VERIFIED \u2014 pending reopen"
+}

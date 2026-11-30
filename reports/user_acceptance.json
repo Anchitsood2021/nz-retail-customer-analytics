@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "project": 1,
+  "status": "ACCEPTED BY USER",
+  "user_statement": "DimChannel shows 2 rows: Online and Store. Consider all the other checks passed and proceed to start project 2 now",
+  "explicitly_confirmed": {
+    "FactSales": 194172,
+    "DimDate": 1461,
+    "DimCustomer": 20001,
+    "RFMSnapshot": 20000,
+    "DimRegion": 16,
+    "DimStore": 40,
+    "DimProduct": 250,
+    "DimChannel": {
+      "rows": 2,
+      "names": [
+        "Online",
+        "Store"
+      ]
+    }
+  },
+  "remaining_checks": "Accepted as passed by user attestation; individual observations not supplied. No new desktop, Service, SQL or screenshot-artifact execution is claimed.",
+  "next_project_authorised": 2
+}

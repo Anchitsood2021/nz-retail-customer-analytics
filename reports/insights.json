@@ -1,0 +1,18 @@
+{
+  "benchmark_monthly_correlation": 0.9720682274302793,
+  "fiscal_ytd_yoy_growth": 0.025889285562043396,
+  "lowest_category_margin": 0.2172771354570016,
+  "lowest_margin_category": "Electronics",
+  "regional_share_mean_absolute_error_pp": 0.3050364070581035,
+  "rfm_segments": {
+    "At risk": 981,
+    "Champions": 437,
+    "Developing": 8028,
+    "Inactive": 9727,
+    "Loyal": 113,
+    "Recent": 714
+  },
+  "top_region": "Auckland",
+  "top_region_sales_cents": 1077531450,
+  "top_region_share": 0.3954502006004348
+}

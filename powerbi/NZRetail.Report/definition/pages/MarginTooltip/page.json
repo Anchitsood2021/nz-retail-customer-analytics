@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "MarginTooltip",
+  "displayName": "Margin detail",
+  "displayOption": "FitToPage",
+  "height": 260,
+  "width": 400,
+  "pageBinding": {
+    "name": "MarginBinding",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

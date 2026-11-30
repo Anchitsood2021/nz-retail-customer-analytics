@@ -1,0 +1,88 @@
+// Sales after discounts and event-date returns, excluding GST. Integer cents are divided only at presentation.
+Net Sales =
+SUM(FactSales[net_sales_cents]) / 100
+
+// Net sales less recognised cost of goods. Returns reverse their original cost.
+Gross Profit =
+SUM(FactSales[profit_cents]) / 100
+
+// Signed cost of goods in the selected event period.
+Cost of Goods =
+SUM(FactSales[cost_cents]) / 100
+
+// GST calculated per line at 15%, rounded half away from zero.
+GST =
+SUM(FactSales[gst_cents]) / 100
+
+// Net sales plus GST. Appropriate GST basis for card-spending comparisons, subject to coverage differences.
+Sales Including GST =
+SUM(FactSales[sales_incl_gst_cents]) / 100
+
+// Ratio of aggregate profit to aggregate sales; never an average of row margins.
+Gross Margin =
+DIVIDE([Gross Profit], [Net Sales])
+
+// Distinct purchase orders. Multiple lines and later returns do not create extra orders.
+Purchase Orders =
+COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[order_id]), FactSales[event_type] = "Sale"), 0)
+
+// Event-period net revenue divided by purchase orders posted in that period. Returns can relate to older orders.
+Average Order Value =
+DIVIDE([Net Sales], [Purchase Orders])
+
+// Registered customers with a purchase in the current filter context; unidentified guests are excluded.
+Active Customers =
+COALESCE(CALCULATE(DISTINCTCOUNT(FactSales[customer_key]), FactSales[event_type] = "Sale", FactSales[customer_key] > 0), 0)
+
+// Registered customers with at least two purchase orders in the selected context.
+Repeat Customers =
+COUNTROWS(FILTER(VALUES(DimCustomer[customer_key]), DimCustomer[customer_key] > 0 && [Purchase Orders] >= 2))
+
+// Repeat customers divided by active registered customers for the same period and filters.
+Repeat Purchase Rate =
+DIVIDE([Repeat Customers], [Active Customers])
+
+// Positive units sold on purchase lines.
+Sold Units =
+CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = "Sale")
+
+// Returns expressed as a positive count on the return event date.
+Returned Units =
+-CALCULATE(SUM(FactSales[quantity]), FactSales[event_type] = "Return")
+
+// Period returned units divided by period sold units; this is not a purchase-cohort return probability.
+Return Unit Rate =
+DIVIDE([Returned Units], [Sold Units])
+
+// Shift the selected date set back one year. Blank when no comparable history exists.
+Net Sales PY =
+CALCULATE([Net Sales], DATEADD(DimDate[date], -1, YEAR))
+
+// Change from the same date selection one year earlier; a missing denominator remains blank.
+YoY Growth =
+DIVIDE([Net Sales] - [Net Sales PY], [Net Sales PY])
+
+// Accumulate from 1 April to the selected cutoff, capped at the last observed data date.
+Fiscal YTD Net Sales =
+VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))
+VAR FYStart = DATE(YEAR(Cutoff) - IF(MONTH(Cutoff)<4,1,0),4,1)
+RETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,Cutoff))
+
+// Use the same elapsed financial-year dates one year earlier.
+Prior Fiscal YTD Net Sales =
+VAR Cutoff = MIN(MAX(DimDate[date]), DATE(2026,9,30))
+VAR PriorCutoff = EDATE(Cutoff,-12)
+VAR FYStart = DATE(YEAR(PriorCutoff) - IF(MONTH(PriorCutoff)<4,1,0),4,1)
+RETURN CALCULATE([Net Sales], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date],FYStart,PriorCutoff))
+
+// Compare financial YTD with matching prior-year dates, never a full prior year.
+Fiscal YTD YoY Growth =
+DIVIDE([Fiscal YTD Net Sales]-[Prior Fiscal YTD Net Sales],[Prior Fiscal YTD Net Sales])
+
+// Registered customers in the fixed 30/09/2026 RFM snapshot, respecting region/customer security.
+Segment Customers =
+COUNTROWS(RFMSnapshot)
+
+// Net customer spending during the fixed 365-day RFM window. This measure does not respond to date, product or channel filters.
+Snapshot Monetary Value =
+SUM(RFMSnapshot[monetary_cents]) / 100

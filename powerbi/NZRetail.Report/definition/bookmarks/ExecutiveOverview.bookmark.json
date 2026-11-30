@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Executive overview",
+  "name": "ExecutiveOverview",
+  "options": {
+    "suppressData": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "Executive",
+    "sections": {
+      "Executive": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

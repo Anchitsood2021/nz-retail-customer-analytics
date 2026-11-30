@@ -1,0 +1,251 @@
+product_key,category,list_price_cents,standard_cost_cents,product_name
+1,Homewares,7502,3676,Homewares item 001
+2,Electronics,25328,18743,Electronics item 002
+3,Apparel,19356,8323,Apparel item 003
+4,Outdoor,14193,8090,Outdoor item 004
+5,Personal care,1075,494,Personal care item 005
+6,Homewares,3252,1593,Homewares item 006
+7,Electronics,36500,27010,Electronics item 007
+8,Apparel,6043,2598,Apparel item 008
+9,Outdoor,12249,6982,Outdoor item 009
+10,Personal care,2788,1282,Personal care item 010
+11,Homewares,2725,1335,Homewares item 011
+12,Electronics,10180,7533,Electronics item 012
+13,Apparel,9245,3975,Apparel item 013
+14,Outdoor,12142,6921,Outdoor item 014
+15,Personal care,3567,1641,Personal care item 015
+16,Homewares,11925,5843,Homewares item 016
+17,Electronics,23400,17316,Electronics item 017
+18,Apparel,4480,1926,Apparel item 018
+19,Outdoor,13314,7589,Outdoor item 019
+20,Personal care,3447,1586,Personal care item 020
+21,Homewares,5849,2866,Homewares item 021
+22,Electronics,23556,17431,Electronics item 022
+23,Apparel,13323,5729,Apparel item 023
+24,Outdoor,8410,4794,Outdoor item 024
+25,Personal care,4070,1872,Personal care item 025
+26,Homewares,17211,8433,Homewares item 026
+27,Electronics,34348,25418,Electronics item 027
+28,Apparel,13789,5929,Apparel item 028
+29,Outdoor,9961,5678,Outdoor item 029
+30,Personal care,3685,1695,Personal care item 030
+31,Homewares,22770,11157,Homewares item 031
+32,Electronics,18238,13496,Electronics item 032
+33,Apparel,7049,3031,Apparel item 033
+34,Outdoor,9435,5378,Outdoor item 034
+35,Personal care,2763,1271,Personal care item 035
+36,Homewares,5416,2654,Homewares item 036
+37,Electronics,46064,34087,Electronics item 037
+38,Apparel,7211,3101,Apparel item 038
+39,Outdoor,15104,8609,Outdoor item 039
+40,Personal care,2899,1334,Personal care item 040
+41,Homewares,5037,2468,Homewares item 041
+42,Electronics,21111,15622,Electronics item 042
+43,Apparel,12321,5298,Apparel item 043
+44,Outdoor,11982,6830,Outdoor item 044
+45,Personal care,6267,2883,Personal care item 045
+46,Homewares,3899,1911,Homewares item 046
+47,Electronics,23155,17135,Electronics item 047
+48,Apparel,6970,2997,Apparel item 048
+49,Outdoor,8485,4836,Outdoor item 049
+50,Personal care,4258,1959,Personal care item 050
+51,Homewares,3843,1883,Homewares item 051
+52,Electronics,18542,13721,Electronics item 052
+53,Apparel,9836,4229,Apparel item 053
+54,Outdoor,10858,6189,Outdoor item 054
+55,Personal care,1995,918,Personal care item 055
+56,Homewares,7827,3835,Homewares item 056
+57,Electronics,32089,23746,Electronics item 057
+58,Apparel,7089,3048,Apparel item 058
+59,Outdoor,19827,11301,Outdoor item 059
+60,Personal care,2850,1311,Personal care item 060
+61,Homewares,5343,2618,Homewares item 061
+62,Electronics,23160,17138,Electronics item 062
+63,Apparel,3874,1666,Apparel item 063
+64,Outdoor,9762,5564,Outdoor item 064
+65,Personal care,2872,1321,Personal care item 065
+66,Homewares,5338,2616,Homewares item 066
+67,Electronics,31769,23509,Electronics item 067
+68,Apparel,11652,5010,Apparel item 068
+69,Outdoor,11142,6351,Outdoor item 069
+70,Personal care,2738,1259,Personal care item 070
+71,Homewares,8874,4348,Homewares item 071
+72,Electronics,30506,22574,Electronics item 072
+73,Apparel,4766,2049,Apparel item 073
+74,Outdoor,18108,10322,Outdoor item 074
+75,Personal care,1870,860,Personal care item 075
+76,Homewares,5672,2779,Homewares item 076
+77,Electronics,19151,14172,Electronics item 077
+78,Apparel,8845,3803,Apparel item 078
+79,Outdoor,5787,3299,Outdoor item 079
+80,Personal care,4035,1856,Personal care item 080
+81,Homewares,2894,1418,Homewares item 081
+82,Electronics,58857,43554,Electronics item 082
+83,Apparel,7709,3315,Apparel item 083
+84,Outdoor,10960,6247,Outdoor item 084
+85,Personal care,4755,2187,Personal care item 085
+86,Homewares,4429,2170,Homewares item 086
+87,Electronics,40209,29755,Electronics item 087
+88,Apparel,10967,4716,Apparel item 088
+89,Outdoor,6764,3855,Outdoor item 089
+90,Personal care,1646,757,Personal care item 090
+91,Homewares,8073,3956,Homewares item 091
+92,Electronics,12731,9421,Electronics item 092
+93,Apparel,4469,1922,Apparel item 093
+94,Outdoor,11454,6529,Outdoor item 094
+95,Personal care,4070,1872,Personal care item 095
+96,Homewares,3354,1643,Homewares item 096
+97,Electronics,14402,10657,Electronics item 097
+98,Apparel,8011,3445,Apparel item 098
+99,Outdoor,20689,11793,Outdoor item 099
+100,Personal care,4988,2294,Personal care item 100
+101,Homewares,6246,3061,Homewares item 101
+102,Electronics,36586,27074,Electronics item 102
+103,Apparel,16704,7183,Apparel item 103
+104,Outdoor,20239,11536,Outdoor item 104
+105,Personal care,5098,2345,Personal care item 105
+106,Homewares,8412,4122,Homewares item 106
+107,Electronics,70161,51919,Electronics item 107
+108,Apparel,5242,2254,Apparel item 108
+109,Outdoor,9812,5593,Outdoor item 109
+110,Personal care,4424,2035,Personal care item 110
+111,Homewares,7940,3891,Homewares item 111
+112,Electronics,35954,26606,Electronics item 112
+113,Apparel,8566,3683,Apparel item 113
+114,Outdoor,12501,7126,Outdoor item 114
+115,Personal care,1626,748,Personal care item 115
+116,Homewares,7555,3702,Homewares item 116
+117,Electronics,41131,30437,Electronics item 117
+118,Apparel,9877,4247,Apparel item 118
+119,Outdoor,7908,4508,Outdoor item 119
+120,Personal care,2047,942,Personal care item 120
+121,Homewares,9731,4768,Homewares item 121
+122,Electronics,42832,31696,Electronics item 122
+123,Apparel,6142,2641,Apparel item 123
+124,Outdoor,45057,25682,Outdoor item 124
+125,Personal care,3778,1738,Personal care item 125
+126,Homewares,2979,1460,Homewares item 126
+127,Electronics,22732,16822,Electronics item 127
+128,Apparel,5992,2577,Apparel item 128
+129,Outdoor,8102,4618,Outdoor item 129
+130,Personal care,3602,1657,Personal care item 130
+131,Homewares,3888,1905,Homewares item 131
+132,Electronics,21917,16219,Electronics item 132
+133,Apparel,8584,3691,Apparel item 133
+134,Outdoor,12644,7207,Outdoor item 134
+135,Personal care,5450,2507,Personal care item 135
+136,Homewares,5574,2731,Homewares item 136
+137,Electronics,24468,18106,Electronics item 137
+138,Apparel,8169,3513,Apparel item 138
+139,Outdoor,11175,6370,Outdoor item 139
+140,Personal care,2906,1337,Personal care item 140
+141,Homewares,3419,1675,Homewares item 141
+142,Electronics,19102,14135,Electronics item 142
+143,Apparel,8237,3542,Apparel item 143
+144,Outdoor,11001,6271,Outdoor item 144
+145,Personal care,2341,1077,Personal care item 145
+146,Homewares,2226,1091,Homewares item 146
+147,Electronics,49245,36441,Electronics item 147
+148,Apparel,10311,4434,Apparel item 148
+149,Outdoor,24185,13785,Outdoor item 149
+150,Personal care,4107,1889,Personal care item 150
+151,Homewares,5139,2518,Homewares item 151
+152,Electronics,24691,18271,Electronics item 152
+153,Apparel,7972,3428,Apparel item 153
+154,Outdoor,9816,5595,Outdoor item 154
+155,Personal care,3877,1783,Personal care item 155
+156,Homewares,3276,1605,Homewares item 156
+157,Electronics,16585,12273,Electronics item 157
+158,Apparel,8110,3487,Apparel item 158
+159,Outdoor,9134,5206,Outdoor item 159
+160,Personal care,5072,2333,Personal care item 160
+161,Homewares,3888,1905,Homewares item 161
+162,Electronics,58272,43121,Electronics item 162
+163,Apparel,9445,4061,Apparel item 163
+164,Outdoor,7892,4498,Outdoor item 164
+165,Personal care,5539,2548,Personal care item 165
+166,Homewares,7699,3773,Homewares item 166
+167,Electronics,25084,18562,Electronics item 167
+168,Apparel,7189,3091,Apparel item 168
+169,Outdoor,11748,6696,Outdoor item 169
+170,Personal care,4078,1876,Personal care item 170
+171,Homewares,7745,3795,Homewares item 171
+172,Electronics,35676,26400,Electronics item 172
+173,Apparel,10712,4606,Apparel item 173
+174,Outdoor,9073,5172,Outdoor item 174
+175,Personal care,5141,2365,Personal care item 175
+176,Homewares,2747,1346,Homewares item 176
+177,Electronics,66346,49096,Electronics item 177
+178,Apparel,4990,2146,Apparel item 178
+179,Outdoor,10421,5940,Outdoor item 179
+180,Personal care,6447,2966,Personal care item 180
+181,Homewares,7303,3578,Homewares item 181
+182,Electronics,52392,38770,Electronics item 182
+183,Apparel,14793,6361,Apparel item 183
+184,Outdoor,20515,11694,Outdoor item 184
+185,Personal care,4571,2103,Personal care item 185
+186,Homewares,5397,2645,Homewares item 186
+187,Electronics,20224,14966,Electronics item 187
+188,Apparel,5411,2327,Apparel item 188
+189,Outdoor,13557,7727,Outdoor item 189
+190,Personal care,1842,847,Personal care item 190
+191,Homewares,3924,1923,Homewares item 191
+192,Electronics,14619,10818,Electronics item 192
+193,Apparel,5893,2534,Apparel item 193
+194,Outdoor,11099,6326,Outdoor item 194
+195,Personal care,1978,910,Personal care item 195
+196,Homewares,6750,3308,Homewares item 196
+197,Electronics,27428,20297,Electronics item 197
+198,Apparel,16364,7037,Apparel item 198
+199,Outdoor,19721,11241,Outdoor item 199
+200,Personal care,7268,3343,Personal care item 200
+201,Homewares,7448,3650,Homewares item 201
+202,Electronics,37665,27872,Electronics item 202
+203,Apparel,7675,3300,Apparel item 203
+204,Outdoor,13126,7482,Outdoor item 204
+205,Personal care,4624,2127,Personal care item 205
+206,Homewares,5826,2855,Homewares item 206
+207,Electronics,22495,16646,Electronics item 207
+208,Apparel,15612,6713,Apparel item 208
+209,Outdoor,16749,9547,Outdoor item 209
+210,Personal care,3239,1490,Personal care item 210
+211,Homewares,2374,1163,Homewares item 211
+212,Electronics,13666,10113,Electronics item 212
+213,Apparel,7697,3310,Apparel item 213
+214,Outdoor,15376,8764,Outdoor item 214
+215,Personal care,3284,1511,Personal care item 215
+216,Homewares,13141,6439,Homewares item 216
+217,Electronics,73043,54052,Electronics item 217
+218,Apparel,6587,2832,Apparel item 218
+219,Outdoor,8768,4998,Outdoor item 219
+220,Personal care,2946,1355,Personal care item 220
+221,Homewares,3984,1952,Homewares item 221
+222,Electronics,23848,17648,Electronics item 222
+223,Apparel,7894,3394,Apparel item 223
+224,Outdoor,7057,4022,Outdoor item 224
+225,Personal care,3199,1472,Personal care item 225
+226,Homewares,12083,5921,Homewares item 226
+227,Electronics,50883,37653,Electronics item 227
+228,Apparel,18405,7914,Apparel item 228
+229,Outdoor,17906,10206,Outdoor item 229
+230,Personal care,4231,1946,Personal care item 230
+231,Homewares,9085,4452,Homewares item 231
+232,Electronics,44674,33059,Electronics item 232
+233,Apparel,9429,4054,Apparel item 233
+234,Outdoor,20889,11907,Outdoor item 234
+235,Personal care,3947,1816,Personal care item 235
+236,Homewares,5323,2608,Homewares item 236
+237,Electronics,24135,17860,Electronics item 237
+238,Apparel,9824,4224,Apparel item 238
+239,Outdoor,9586,5464,Outdoor item 239
+240,Personal care,2731,1256,Personal care item 240
+241,Homewares,8200,4018,Homewares item 241
+242,Electronics,26925,19924,Electronics item 242
+243,Apparel,6862,2951,Apparel item 243
+244,Outdoor,20210,11520,Outdoor item 244
+245,Personal care,3965,1824,Personal care item 245
+246,Homewares,13815,6769,Homewares item 246
+247,Electronics,21100,15614,Electronics item 247
+248,Apparel,6933,2981,Apparel item 248
+249,Outdoor,16333,9310,Outdoor item 249
+250,Personal care,4956,2280,Personal care item 250

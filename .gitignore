@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+data/raw/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.duckdb
+*.duckdb.wal
+powerbi/**/.pbi/
+powerbi/**/localSettings.json
+powerbi/**/cache.abf
+tmp/
+logs/
+node_modules/
+
+# Local verification files and credential material
+.env.*
+!.env.example
+*.pem
+*.key

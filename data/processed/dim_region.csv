@@ -1,0 +1,17 @@
+region_key,region_name,benchmark_share,holiday_subdivision
+1,Northland,0.0301096669,NTL
+2,Auckland,0.3927294882,AUK
+3,Waikato,0.0807514216,WKO
+4,Bay of Plenty,0.0584321690,BOP
+5,Gisborne,0.0075629569,GIS
+6,Hawke's Bay,0.0292770106,HKB
+7,Taranaki,0.0188627132,TKI
+8,Manawatu-Whanganui,0.0383509342,MWT
+9,Wellington,0.0906295695,WGN
+10,Tasman,0.0089358245,TAS
+11,Nelson,0.0105564582,NSN
+12,Marlborough,0.0083549959,MBH
+13,West Coast,0.0055199025,WTC
+14,Canterbury,0.1361819659,CAN
+15,Otago,0.0652721365,OTA
+16,Southland,0.0184727864,STL

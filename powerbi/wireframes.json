@@ -1,0 +1,1590 @@
+[
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 115,
+      "tabOrder": 0,
+      "width": 240,
+      "x": 20,
+      "y": 12,
+      "z": 0
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Net Sales (NZD excl GST)'",
+    "type": "card",
+    "visual": "Executive_KPI0"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 115,
+      "tabOrder": 1,
+      "width": 240,
+      "x": 270,
+      "y": 12,
+      "z": 1
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Profit"
+                }
+              },
+              "nativeQueryRef": "Gross Profit",
+              "queryRef": "_Measures.Gross Profit"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Profit (NZD excl GST)'",
+    "type": "card",
+    "visual": "Executive_KPI1"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 115,
+      "tabOrder": 2,
+      "width": 240,
+      "x": 520,
+      "y": 12,
+      "z": 2
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "nativeQueryRef": "Gross Margin",
+              "queryRef": "_Measures.Gross Margin"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Margin'",
+    "type": "card",
+    "visual": "Executive_KPI2"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 115,
+      "tabOrder": 3,
+      "width": 240,
+      "x": 770,
+      "y": 12,
+      "z": 3
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Purchase Orders"
+                }
+              },
+              "nativeQueryRef": "Purchase Orders",
+              "queryRef": "_Measures.Purchase Orders"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Purchase Orders'",
+    "type": "card",
+    "visual": "Executive_KPI3"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 115,
+      "tabOrder": 4,
+      "width": 230,
+      "x": 1030,
+      "y": 12,
+      "z": 4
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Sales region'",
+    "type": "slicer",
+    "visual": "Executive_RegionSlicer"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 80,
+      "tabOrder": 5,
+      "width": 400,
+      "x": 20,
+      "y": 135,
+      "z": 5
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "nativeQueryRef": "date",
+              "queryRef": "DimDate.date"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Date selection (dd/mm/yyyy)'",
+    "type": "slicer",
+    "visual": "Executive_DateSlicer"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 80,
+      "tabOrder": 6,
+      "width": 260,
+      "x": 440,
+      "y": 135,
+      "z": 6
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimChannel"
+                    }
+                  },
+                  "Property": "channel_name"
+                }
+              },
+              "nativeQueryRef": "channel_name",
+              "queryRef": "DimChannel.channel_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Channel'",
+    "type": "slicer",
+    "visual": "Executive_ChannelSlicer"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 305,
+      "tabOrder": 7,
+      "width": 790,
+      "x": 20,
+      "y": 230,
+      "z": 7
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "year_month"
+                }
+              },
+              "nativeQueryRef": "year_month",
+              "queryRef": "DimDate.year_month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Profit"
+                }
+              },
+              "nativeQueryRef": "Gross Profit",
+              "queryRef": "_Measures.Gross Profit"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Monthly sales and gross profit'",
+    "type": "lineChart",
+    "visual": "Executive_Trend"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 305,
+      "tabOrder": 8,
+      "width": 430,
+      "x": 830,
+      "y": 230,
+      "z": 8
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "nativeQueryRef": "category",
+              "queryRef": "DimProduct.category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "nativeQueryRef": "Gross Margin",
+              "queryRef": "_Measures.Gross Margin"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross margin by category'",
+    "type": "clusteredBarChart",
+    "visual": "Executive_Category"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 140,
+      "tabOrder": 9,
+      "width": 300,
+      "x": 20,
+      "y": 550,
+      "z": 9
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fiscal YTD YoY Growth"
+                }
+              },
+              "nativeQueryRef": "Fiscal YTD YoY Growth",
+              "queryRef": "_Measures.Fiscal YTD YoY Growth"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Matching fiscal YTD growth'",
+    "type": "card",
+    "visual": "Executive_YTD"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 140,
+      "tabOrder": 10,
+      "width": 300,
+      "x": 340,
+      "y": 550,
+      "z": 10
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Return Unit Rate"
+                }
+              },
+              "nativeQueryRef": "Return Unit Rate",
+              "queryRef": "_Measures.Return Unit Rate"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Return unit rate (event period)'",
+    "type": "card",
+    "visual": "Executive_Returns"
+  },
+  {
+    "page": "Executive performance",
+    "position": {
+      "height": 140,
+      "tabOrder": 11,
+      "width": 600,
+      "x": 660,
+      "y": 550,
+      "z": 11
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Repeat Purchase Rate"
+                }
+              },
+              "nativeQueryRef": "Repeat Purchase Rate",
+              "queryRef": "_Measures.Repeat Purchase Rate"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Repeat purchasing: registered customers'",
+    "type": "card",
+    "visual": "Executive_Repeat"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 115,
+      "tabOrder": 0,
+      "width": 240,
+      "x": 20,
+      "y": 12,
+      "z": 0
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Net Sales (NZD excl GST)'",
+    "type": "card",
+    "visual": "Regions_KPI0"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 115,
+      "tabOrder": 1,
+      "width": 240,
+      "x": 270,
+      "y": 12,
+      "z": 1
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Profit"
+                }
+              },
+              "nativeQueryRef": "Gross Profit",
+              "queryRef": "_Measures.Gross Profit"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Profit (NZD excl GST)'",
+    "type": "card",
+    "visual": "Regions_KPI1"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 115,
+      "tabOrder": 2,
+      "width": 240,
+      "x": 520,
+      "y": 12,
+      "z": 2
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "nativeQueryRef": "Gross Margin",
+              "queryRef": "_Measures.Gross Margin"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Margin'",
+    "type": "card",
+    "visual": "Regions_KPI2"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 115,
+      "tabOrder": 3,
+      "width": 240,
+      "x": 770,
+      "y": 12,
+      "z": 3
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Purchase Orders"
+                }
+              },
+              "nativeQueryRef": "Purchase Orders",
+              "queryRef": "_Measures.Purchase Orders"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Purchase Orders'",
+    "type": "card",
+    "visual": "Regions_KPI3"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 115,
+      "tabOrder": 4,
+      "width": 230,
+      "x": 1030,
+      "y": 12,
+      "z": 4
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Sales region'",
+    "type": "slicer",
+    "visual": "Regions_RegionSlicer"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 80,
+      "tabOrder": 5,
+      "width": 400,
+      "x": 20,
+      "y": 135,
+      "z": 5
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "nativeQueryRef": "date",
+              "queryRef": "DimDate.date"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Date selection (dd/mm/yyyy)'",
+    "type": "slicer",
+    "visual": "Regions_DateSlicer"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 80,
+      "tabOrder": 6,
+      "width": 260,
+      "x": 440,
+      "y": 135,
+      "z": 6
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimChannel"
+                    }
+                  },
+                  "Property": "channel_name"
+                }
+              },
+              "nativeQueryRef": "channel_name",
+              "queryRef": "DimChannel.channel_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Channel'",
+    "type": "slicer",
+    "visual": "Regions_ChannelSlicer"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 450,
+      "tabOrder": 7,
+      "width": 760,
+      "x": 20,
+      "y": 230,
+      "z": 7
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            }
+          ]
+        },
+        "Y": {
+          "fieldParameters": [
+            {
+              "index": 0,
+              "length": 1,
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MetricSelector"
+                    }
+                  },
+                  "Property": "Metric Fields"
+                }
+              }
+            }
+          ],
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Select a metric; right-click a region to drill through'",
+    "type": "clusteredBarChart",
+    "visual": "Regions_Comparison"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 150,
+      "tabOrder": 8,
+      "width": 460,
+      "x": 800,
+      "y": 230,
+      "z": 8
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MetricSelector"
+                    }
+                  },
+                  "Property": "Metric"
+                }
+              },
+              "nativeQueryRef": "Metric",
+              "queryRef": "MetricSelector.Metric"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Metric field parameter'",
+    "type": "slicer",
+    "visual": "Regions_Metric"
+  },
+  {
+    "page": "Regional operations",
+    "position": {
+      "height": 280,
+      "tabOrder": 9,
+      "width": 460,
+      "x": 800,
+      "y": 400,
+      "z": 9
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Order Value"
+                }
+              },
+              "nativeQueryRef": "Average Order Value",
+              "queryRef": "_Measures.Average Order Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Return Unit Rate"
+                }
+              },
+              "nativeQueryRef": "Return Unit Rate",
+              "queryRef": "_Measures.Return Unit Rate"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Operational measures'",
+    "type": "tableEx",
+    "visual": "Regions_Table"
+  },
+  {
+    "page": "Customers: snapshot 30/09/2026",
+    "position": {
+      "height": 100,
+      "tabOrder": 0,
+      "width": 400,
+      "x": 20,
+      "y": 20,
+      "z": 0
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Sales region'",
+    "type": "slicer",
+    "visual": "Customers_Region"
+  },
+  {
+    "page": "Customers: snapshot 30/09/2026",
+    "position": {
+      "height": 100,
+      "tabOrder": 1,
+      "width": 400,
+      "x": 440,
+      "y": 20,
+      "z": 1
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Segment Customers"
+                }
+              },
+              "nativeQueryRef": "Segment Customers",
+              "queryRef": "_Measures.Segment Customers"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Registered customer snapshot'",
+    "type": "card",
+    "visual": "Customers_Count"
+  },
+  {
+    "page": "Customers: snapshot 30/09/2026",
+    "position": {
+      "height": 530,
+      "tabOrder": 2,
+      "width": 700,
+      "x": 20,
+      "y": 150,
+      "z": 2
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RFMSnapshot"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "nativeQueryRef": "segment",
+              "queryRef": "RFMSnapshot.segment"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Segment Customers"
+                }
+              },
+              "nativeQueryRef": "Segment Customers",
+              "queryRef": "_Measures.Segment Customers"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'RFM segments: fixed 365-day window to 30/09/2026'",
+    "type": "clusteredBarChart",
+    "visual": "Customers_Segments"
+  },
+  {
+    "page": "Customers: snapshot 30/09/2026",
+    "position": {
+      "height": 530,
+      "tabOrder": 3,
+      "width": 510,
+      "x": 750,
+      "y": 150,
+      "z": 3
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RFMSnapshot"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "nativeQueryRef": "segment",
+              "queryRef": "RFMSnapshot.segment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Segment Customers"
+                }
+              },
+              "nativeQueryRef": "Segment Customers",
+              "queryRef": "_Measures.Segment Customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Snapshot Monetary Value"
+                }
+              },
+              "nativeQueryRef": "Snapshot Monetary Value",
+              "queryRef": "_Measures.Snapshot Monetary Value"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Net monetary value by segment (NZD)'",
+    "type": "tableEx",
+    "visual": "Customers_Table"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 0,
+      "width": 240,
+      "x": 20,
+      "y": 12,
+      "z": 0
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Net Sales (NZD excl GST)'",
+    "type": "card",
+    "visual": "RegionDetail_KPI0"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 1,
+      "width": 240,
+      "x": 270,
+      "y": 12,
+      "z": 1
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Profit"
+                }
+              },
+              "nativeQueryRef": "Gross Profit",
+              "queryRef": "_Measures.Gross Profit"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Profit (NZD excl GST)'",
+    "type": "card",
+    "visual": "RegionDetail_KPI1"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 2,
+      "width": 240,
+      "x": 520,
+      "y": 12,
+      "z": 2
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "nativeQueryRef": "Gross Margin",
+              "queryRef": "_Measures.Gross Margin"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross Margin'",
+    "type": "card",
+    "visual": "RegionDetail_KPI2"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 3,
+      "width": 240,
+      "x": 770,
+      "y": 12,
+      "z": 3
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Purchase Orders"
+                }
+              },
+              "nativeQueryRef": "Purchase Orders",
+              "queryRef": "_Measures.Purchase Orders"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Purchase Orders'",
+    "type": "card",
+    "visual": "RegionDetail_KPI3"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 4,
+      "width": 230,
+      "x": 1030,
+      "y": 12,
+      "z": 4
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRegion"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "nativeQueryRef": "region_name",
+              "queryRef": "DimRegion.region_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Sales region'",
+    "type": "slicer",
+    "visual": "RegionDetail_RegionSlicer"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 80,
+      "tabOrder": 5,
+      "width": 400,
+      "x": 20,
+      "y": 135,
+      "z": 5
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "nativeQueryRef": "date",
+              "queryRef": "DimDate.date"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Date selection (dd/mm/yyyy)'",
+    "type": "slicer",
+    "visual": "RegionDetail_DateSlicer"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 80,
+      "tabOrder": 6,
+      "width": 260,
+      "x": 440,
+      "y": 135,
+      "z": 6
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimChannel"
+                    }
+                  },
+                  "Property": "channel_name"
+                }
+              },
+              "nativeQueryRef": "channel_name",
+              "queryRef": "DimChannel.channel_name"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Channel'",
+    "type": "slicer",
+    "visual": "RegionDetail_ChannelSlicer"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 450,
+      "tabOrder": 7,
+      "width": 760,
+      "x": 20,
+      "y": 230,
+      "z": 7
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStore"
+                    }
+                  },
+                  "Property": "store_name"
+                }
+              },
+              "nativeQueryRef": "store_name",
+              "queryRef": "DimStore.store_name"
+            }
+          ]
+        },
+        "Y": {
+          "fieldParameters": [
+            {
+              "index": 0,
+              "length": 1,
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MetricSelector"
+                    }
+                  },
+                  "Property": "Metric Fields"
+                }
+              }
+            }
+          ],
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "nativeQueryRef": "Net Sales",
+              "queryRef": "_Measures.Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Select a metric; right-click a region to drill through'",
+    "type": "clusteredBarChart",
+    "visual": "RegionDetail_Comparison"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 150,
+      "tabOrder": 8,
+      "width": 460,
+      "x": 800,
+      "y": 230,
+      "z": 8
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MetricSelector"
+                    }
+                  },
+                  "Property": "Metric"
+                }
+              },
+              "nativeQueryRef": "Metric",
+              "queryRef": "MetricSelector.Metric"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Metric field parameter'",
+    "type": "slicer",
+    "visual": "RegionDetail_Metric"
+  },
+  {
+    "page": "Region detail",
+    "position": {
+      "height": 280,
+      "tabOrder": 9,
+      "width": 460,
+      "x": 800,
+      "y": 400,
+      "z": 9
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStore"
+                    }
+                  },
+                  "Property": "store_name"
+                }
+              },
+              "nativeQueryRef": "store_name",
+              "queryRef": "DimStore.store_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Order Value"
+                }
+              },
+              "nativeQueryRef": "Average Order Value",
+              "queryRef": "_Measures.Average Order Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Return Unit Rate"
+                }
+              },
+              "nativeQueryRef": "Return Unit Rate",
+              "queryRef": "_Measures.Return Unit Rate"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Operational measures'",
+    "type": "tableEx",
+    "visual": "RegionDetail_Table"
+  },
+  {
+    "page": "Margin detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 0,
+      "width": 380,
+      "x": 10,
+      "y": 10,
+      "z": 0
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "nativeQueryRef": "Gross Margin",
+              "queryRef": "_Measures.Gross Margin"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Gross margin'",
+    "type": "card",
+    "visual": "Tooltip_Margin"
+  },
+  {
+    "page": "Margin detail",
+    "position": {
+      "height": 115,
+      "tabOrder": 1,
+      "width": 380,
+      "x": 10,
+      "y": 135,
+      "z": 1
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Return Unit Rate"
+                }
+              },
+              "nativeQueryRef": "Return Unit Rate",
+              "queryRef": "_Measures.Return Unit Rate"
+            }
+          ]
+        }
+      }
+    },
+    "title": "'Return unit rate'",
+    "type": "card",
+    "visual": "Tooltip_Returns"
+  }
+]

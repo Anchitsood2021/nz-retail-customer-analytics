@@ -1,0 +1,73 @@
+{
+  "config_sha256": "338dcc2632f398cd26ac0d41683efd961f3de75001a99e5986f84e2028aef8ce",
+  "data_quality": [
+    {
+      "check_name": "money_identity",
+      "failures": 0
+    },
+    {
+      "check_name": "return_reversal",
+      "failures": 0
+    },
+    {
+      "check_name": "order_customer_consistency",
+      "failures": 0
+    },
+    {
+      "check_name": "duplicate_returns",
+      "failures": 0
+    },
+    {
+      "check_name": "rfm_population",
+      "failures": 0
+    }
+  ],
+  "elapsed_before_tests_seconds": 19.432,
+  "fact_sha256": "4660f8ba1896a608f908ec211dd58706b1a329974bc6c4dc4489fe599a6b3692",
+  "kpi_scopes_matched": 5,
+  "ledger_rows_matched": 194172,
+  "os": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "SQLAlchemy": "2.0.41",
+    "duckdb": "1.3.2",
+    "holidays": "0.75",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyodbc": "5.2.0",
+    "pytest": "8.4.1"
+  },
+  "pytest": {
+    "exit_code": 0,
+    "output": "......................................                                   [100%]\n38 passed in 2.37s\n"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "quality": {
+    "clean_rows": 194172,
+    "exact_duplicates_removed": 250,
+    "normalised_event_labels": 500,
+    "quarantine_reasons": {
+      "invalid_date": 10,
+      "invalid_quantity": 10,
+      "negative_unit_amount": 10,
+      "unknown_product_key": 10
+    },
+    "quarantined_rows": 40,
+    "raw_rows": 194462,
+    "return_lines": 8171,
+    "sale_lines": 186001
+  },
+  "rfm_rows_matched": 20000,
+  "row_counts": {
+    "dim_channel": 2,
+    "dim_customer": 20001,
+    "dim_date": 1461,
+    "dim_product": 250,
+    "dim_region": 16,
+    "dim_store": 40,
+    "fact_sales": 194172,
+    "rfm_customer": 20000,
+    "security_user_region": 32,
+    "store_calendar": 58440
+  }
+}

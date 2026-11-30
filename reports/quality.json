@@ -1,0 +1,15 @@
+{
+  "clean_rows": 194172,
+  "exact_duplicates_removed": 250,
+  "normalised_event_labels": 500,
+  "quarantine_reasons": {
+    "invalid_date": 10,
+    "invalid_quantity": 10,
+    "negative_unit_amount": 10,
+    "unknown_product_key": 10
+  },
+  "quarantined_rows": 40,
+  "raw_rows": 194462,
+  "return_lines": 8171,
+  "sale_lines": 186001
+}

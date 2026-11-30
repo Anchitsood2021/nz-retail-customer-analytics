@@ -1,0 +1,14 @@
+{
+  "benchmark_monthly": {
+    "rows": 84,
+    "sha256": "f9be0694e303fabb4bac6a5f061a4a67e24a95ddd3ea52a527c55f2f1bf3c45e"
+  },
+  "benchmark_quarterly": {
+    "rows": 14,
+    "sha256": "76128c3a6b529f415dc076e0fb9190a40b3f1ae8ff690aabec019e57216f2d1b"
+  },
+  "benchmark_regions": {
+    "rows": 16,
+    "sha256": "1b94a2999e5de98f430e2146e537aa298a7b4f353d73d6b268fda1e014cd20ab"
+  }
+}

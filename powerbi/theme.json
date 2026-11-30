@@ -1,0 +1,24 @@
+{
+  "background": "#FFFFFF",
+  "dataColors": [
+    "#183153",
+    "#007F86",
+    "#C06A20",
+    "#6D5A8E",
+    "#678064",
+    "#A44248"
+  ],
+  "foreground": "#183153",
+  "name": "Harbour Retail",
+  "tableAccent": "#007F86",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14
+    }
+  }
+}
